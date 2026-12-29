@@ -14,10 +14,10 @@ for (const button of document.querySelectorAll("[data-copy]")) button.addEventLi
 // progress: the score at the end of the run. efficiency: the area under the progress curve from the start to the time
 // limit, divided by the time limit. The last score holds from the end of the run to the limit.
 const AGENTS = [
-  { model: "GPT-6.3-Astra", effort: "high", harness: "Codex", logo: "openai" },
-  { model: "Opus-5.6", effort: "high", harness: "Claude Code", logo: "claude" },
-  { model: "Gemini-4-Neon", effort: "high", harness: "Antigravity CLI", logo: "gemini" },
-  { model: "DeepSeek-V4.1", effort: "high", harness: "OpenCode", logo: "deepseek" },
+  { model: "GPT-6.3-Astra", effort: "high fast", harness: "Codex", logo: "openai", progress: 0.358522, efficiency: 0.208877 },
+  { model: "Opus-5.6", effort: "high", harness: "Claude Code", logo: "claude", progress: 0.129096, efficiency: 0.073802 },
+  { model: "Gemini-4-Neon", effort: "high", harness: "Antigravity CLI", logo: "gemini", progress: 0.008, efficiency: 0.007770 },
+  { model: "DeepSeek-V4.1-Flash", effort: "high", harness: "DeepSeek Harness", logo: "deepseek", progress: 0.025119, efficiency: 0.012267 },
 ];
 const scored = AGENTS.filter(a => a.progress >= 0 && a.efficiency >= 0);
 for (const a of scored) a.overall = (a.progress + a.efficiency) / 2;
