@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal Image Bench</title>
+<meta name="description" content="A community-built benchmark for robotic manipulation from goal images. It asks where the limits of Robot Use Agents are and how long you would wait for them.">
+<link rel="canonical" href="https://goalimagebench.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goalimagebench.github.io/">
+<meta property="og:title" content="Goal Image Bench">
+<meta property="og:description" content="How far and how fast can Robot Use Agents go, given goal images?">
+<link rel="icon" href="logo.svg?v=2" type="image/svg+xml">
+<link rel="preload" as="image" href="img/print-goal.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="lib/three.module.js">
+<link rel="preload" as="fetch" href="film/film.json" crossorigin>
+<script>
+// Hold the page at the goal photo until the opening is ready. A link to a lower section is not held.
+(() => {
+  const root = document.documentElement, KEYS = [" ", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"];
+  if (location.hash && location.hash !== "#stage") return;
+  history.scrollRestoration = "manual"; // a reload must not land in the middle of the film
+  root.classList.add("loading");
+  let lastPush = 0;
+  const top = () => { if (root.classList.contains("loading")) scrollTo({ top: 0, behavior: "instant" }); };
+  const hold = e => {
+    if (e.type === "keydown" && (!KEYS.includes(e.key) || e.target.closest?.("a, button"))) return;
+    lastPush = performance.now();
+    if (e.cancelable) e.preventDefault();
+  };
+  const types = ["wheel", "touchmove", "keydown"];
+  types.forEach(t => addEventListener(t, hold, { passive: false }));
+  addEventListener("scroll", top);
+  addEventListener("pageshow", top);
+  window.releasePage = now => {
+    // Let a flick that began during loading run out, so it does not throw the visitor down the page.
+    const start = performance.now();
+    (function wait() {
+      const t = performance.now();
+      if (!now && t - lastPush < 160 && t - start < 1200) return setTimeout(wait, 40);
+      types.forEach(t => removeEventListener(t, hold, { passive: false }));
+      root.classList.remove("loading");
+    })();
+  };
+  addEventListener("hashchange", () => { if (root.classList.contains("loading")) { releasePage(true); document.querySelector(location.hash)?.scrollIntoView(); } });
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#tasks">Skip to tasks</a>
+
+<header class="stage" id="stage">
+  <div class="view">
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div class="shade" id="shade"></div>
+    <img class="sheet" id="photo" src="img/print-goal.webp" fetchpriority="high" alt="The goal image: an assembled spice caddy with three jars">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="#stage"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 11V3H3v22h8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 14h14v14H14z" fill="currentColor"/></svg>Goal Image Bench</a>
+      <div class="links">
+        <a href="#tasks">Tasks</a><a href="#leaderboard">Leaderboard</a><a href="#contribute">Contribute</a><a href="https://github.com/GoalImageBench/goal-image-bench">GitHub</a>
+      </div>
+    </nav>
+    <h1 class="lines" id="lines">
+      <span>Given a goal image, robots can now take on complex tasks.</span>
+      <span>But where are their limits?</span>
+      <span>And how long would you wait?</span>
+    </h1>
+    <p class="status" id="status" aria-hidden="true"></p>
+    <div class="loader" aria-hidden="true"><i id="bar"></i></div>
+    <p class="draft">Animated draft, not a recorded run</p>
+    <a class="next" href="#purpose"><span>Skip animation</span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 2l12 12L26 2" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap purpose" id="purpose">
+    <p>Goal Image Bench evaluates <strong>how far</strong> and <strong>how fast</strong> Robot Use Agents (RUAs) can go, given <u>goal images</u>.</p>
+  </section>
+
+  <section class="wrap" id="tasks">
+    <div class="head">
+      <h2>Tasks <small>(click to expand)</small></h2>
+      <p>Each task gives an RUA one or more photos of the finished result. The first set is being collected, and the blank photos are waiting for yours.</p>
+    </div>
+    <div class="wall" id="wall"></div>
+    <button class="more" id="more" type="button" hidden></button>
+    <noscript><p>The task list needs JavaScript.</p></noscript>
+  </section>
+
+  <section class="board" id="leaderboard">
+    <div class="wrap">
+      <div class="head">
+        <h2>How far, and how fast?</h2>
+        <p>A robot that gets everything right after an hour and one that gives up after a minute are both hard to live with. The leaderboard can rank agents by either measure or by both together.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Rank agents by">
+        <button type="button" data-metric="overall" aria-pressed="true">Overall</button>
+        <button type="button" data-metric="progress" aria-pressed="false">Final progress</button>
+        <button type="button" data-metric="speed" aria-pressed="false">Efficiency</button>
+      </div>
+      <p class="meaning" id="meaning" aria-live="polite"></p>
+      <ol class="ranks" id="ranks"></ol>
+      <p class="note">Maintainers verify each task and rerun it independently before publishing a result.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="evaluation">
+    <div class="head">
+      <h2>Evaluation</h2>
+      <p>The agent sees the goal images and a live camera view. It sends robot commands, receives updated images and keeps going until it submits or time runs out.</p>
+    </div>
+    <div class="columns">
+      <div><h3>How far did it get?</h3><p>Every task has a score from 0 to 1 with partial credit. The scorer can inspect object poses and contacts that the agent cannot see, so it can tell a stable assembly from one the gripper is still holding up.</p></div>
+      <div><h3>How long did it take?</h3><p>The clock covers reasoning, camera feedback and robot motion. It counts overlapping work once and leaves out delays from running the simulator.</p></div>
+    </div>
+    <figure class="clock">
+      <div class="lanes" role="img" aria-label="Illustrative timeline. Reasoning and robot motion partly overlap, and the evaluation clock counts the overlap once.">
+        <div class="lane"><b>Reasoning</b><div><i style="left:0;width:17%"></i><i style="left:33%;width:13%"></i><i style="left:60%;width:9%"></i></div></div>
+        <div class="lane"><b>Robot motion</b><div><i style="left:12%;width:20%"></i><i style="left:42%;width:17%"></i><i style="left:66%;width:14%"></i></div></div>
+        <div class="lane camera"><b>Camera feedback</b><div><i style="left:32%;width:1%"></i><i style="left:59%;width:1%"></i><i style="left:80%;width:1%"></i></div></div>
+        <div class="lane total"><b>Your wait</b><div><i style="left:0;width:81%"></i></div></div>
+        <div class="deadline"><span>Deadline</span></div>
+      </div>
+      <figcaption class="note">This timeline is an illustration, not a recorded run.</figcaption>
+    </figure>
+    <h3 class="sub">Stations</h3>
+    <div class="stations">
+      <figure class="four"><img src="img/franka.jpg" width="1440" height="1080" loading="lazy" alt="A white Franka Panda arm behind an empty wooden table"><figcaption><strong>Franka Panda</strong> One arm with an 80 mm Panda Hand and an external camera.</figcaption></figure>
+      <figure class="wide"><img src="img/dual_yam.jpg" width="1920" height="1080" loading="lazy" alt="Two YAM arms on either side of an empty wooden table"><figcaption><strong>Dual YAM</strong> Two I2RT YAM arms with an external camera and a camera on each wrist.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="contribute">
+    <div class="head">
+      <h2>Contribute a task</h2>
+      <p>What can you show a robot in a picture that it still struggles to do? Design the scene, the goal images, the deadline and the scoring rules.</p>
+    </div>
+    <div class="give">
+      <dl class="rules">
+        <div><dt>The image matters</dt><dd>The picture shows a shape, arrangement or spatial relationship that is hard to specify precisely in words alone.</dd></div>
+        <div><dt>It can be solved</dt><dd>Your reference solution scores 1.0 twice using only the public robot commands.</dd></div>
+        <div><dt>It can be measured</dt><dd>A reachable intermediate state earns meaningful partial credit.</dd></div>
+        <div><dt>It is hard</dt><dd>One validated run with Astra-6.3 High x Codex or Opus-5.6 High x Claude Code scores below 0.4 before rounding.</dd></div>
+      </dl>
+      <div>
+        <div class="code"><button type="button" data-copy="commands">Copy</button>
+<pre tabindex="0"><code id="commands"><span>git clone https://github.com/GoalImageBench/goal-image-bench.git</span>
+cd goal-image-bench
+uv sync --frozen
+uv venv --python 3.11 .venv-isaac
+uv pip install --python .venv-isaac/bin/python \
+  --extra-index-url https://pypi.nvidia.com 'isaacsim[all,extscache]==5.0.0.0'
+uv pip install --python .venv-isaac/bin/python 'warp-lang==1.8.1'
+source .venv/bin/activate
+gib doctor
+gib new my_task --station dual_yam
+gib preview tasks/my_task</code></pre></div>
+        <p class="note">You need Linux, an NVIDIA RTX GPU and Python 3.12. See <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/CONTRIBUTING.md#renderer-setup">renderer setup</a> for the NVIDIA license step. Read the <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/docs/authoring.md">author guide</a> and <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/CONTRIBUTING.md#checklist-before-submission">submission checklist</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="cite">
+    <div class="head"><h2>Citation</h2></div>
+    <div class="code"><button type="button" data-copy="bib">Copy</button>
+<pre tabindex="0"><code id="bib">@misc{goalimagebench,
+  title = {Goal Image Bench},
+  url   = {https://github.com/GoalImageBench/goal-image-bench}
+}</code></pre></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Goal Image Bench</span>
+  <a href="https://github.com/GoalImageBench/goal-image-bench">GitHub</a>
+  <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/protocols/deployment-v2.md">Protocol</a>
+  <a href="https://github.com/GoalImageBench/goalimagebench.github.io/blob/main/ASSETS.md">Asset sources and licenses</a>
+</footer>
+<script src="tasks.js"></script>
+<script src="page.js"></script>
+<script type="module" src="film.js" onerror="document.getElementById('stage').classList.add('flat'); window.releasePage?.(true)"></script>
+</body>
+</html>

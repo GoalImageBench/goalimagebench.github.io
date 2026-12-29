@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+<style>path { stroke: #1c1f24; } .b { fill: #1c1f24; stroke: none; } @media (prefers-color-scheme: dark) { path { stroke: #fff; } .b { fill: #fff; } }</style>
+<path d="M25 11V3H3v22h8" fill="none" stroke-width="3"/><path class="b" d="M14 14h14v14H14z"/>
+</svg>

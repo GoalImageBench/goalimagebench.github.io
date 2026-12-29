@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "spice-caddy",
+    "title": "Spice caddy",
+    "summary": "Fit the handle between the two side panels, lock the panels with wedges and put the three jars in the tray.",
+    "print": "img/print-caddy.webp",
+    "facts": {
+      "Station": "Dual YAM",
+      "Time limit": "15 minutes",
+      "Status": "In development"
+    },
+    "start": {
+      "src": "img/start-table.jpg",
+      "width": 1040,
+      "height": 585
+    },
+    "goals": [
+      {
+        "src": "img/goal-table.jpg",
+        "width": 1040,
+        "height": 585,
+        "alt": "The assembled caddy from the station camera"
+      },
+      {
+        "src": "img/goal-detail.jpg",
+        "width": 1280,
+        "height": 720,
+        "alt": "A close view of the assembled caddy"
+      }
+    ]
+  }
+]
