@@ -8,7 +8,7 @@ It is a static site with no build step, and a push to `main` publishes it. Previ
 python3 -m http.server 8123 --bind 127.0.0.1
 ```
 
-- **Tasks:** add an entry to `tasks.json`. Its pictures load when a visitor opens the task.
+- **Tasks:** add an entry at the end of `tasks.json`. The page shows tasks in that order. Its pictures load when a visitor opens the task.
 - **Leaderboard:** agents are listed in `AGENTS` in `page.js`. Add `progress` and `efficiency` to an entry when its result is released. Entries without them show as pending. Overall is the average of the two.
 - **Opening film:** `film.js` holds the edit and `film/` holds the meshes and motion. The scene was staged for the film.
 

@@ -86,6 +86,90 @@
     ]
   },
   {
+    "slug": "study-desk",
+    "title": "Study desk",
+    "summary": "Shelve six books, open the laptop and switch on the lamp.",
+    "print": "img/tasks/study-desk/print.webp",
+    "facts": {
+      "Station": "Dual YAM",
+      "Time limit": "20 minutes"
+    },
+    "start": {
+      "src": "img/tasks/study-desk/initial.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/study-desk/desk.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The tidy desk from the station camera"
+      }
+    ],
+    "photo": [
+      0.28,
+      0.2
+    ]
+  },
+  {
+    "slug": "marble-run",
+    "title": "Marble run",
+    "summary": "Build a wooden track that crosses over itself.",
+    "print": "img/tasks/marble-run/print.webp",
+    "facts": {
+      "Station": "Dual YAM",
+      "Time limit": "15 minutes"
+    },
+    "start": {
+      "src": "img/tasks/marble-run/initial.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/marble-run/ready.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The finished track from the station camera"
+      }
+    ],
+    "photo": [
+      0.3,
+      0.27
+    ]
+  },
+  {
+    "slug": "spice-caddy",
+    "title": "Spice caddy",
+    "summary": "Assemble the caddy and add the three jars.",
+    "print": "img/print-caddy.webp",
+    "facts": {
+      "Station": "Dual YAM",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/start-table.jpg",
+      "width": 1040,
+      "height": 585
+    },
+    "goals": [
+      {
+        "src": "img/goal-table.jpg",
+        "width": 1040,
+        "height": 585,
+        "alt": "The assembled caddy from the station camera"
+      },
+      {
+        "src": "img/goal-detail.jpg",
+        "width": 1280,
+        "height": 720,
+        "alt": "A close view of the assembled caddy"
+      }
+    ]
+  },
+  {
     "slug": "keystone-bridge",
     "title": "Keystone bridge",
     "summary": "Build an arch from fifteen loose pieces that stands on its own.",
@@ -151,90 +235,6 @@
         "width": 1280,
         "height": 720,
         "alt": "The rods and balls before the second wheel goes on"
-      }
-    ]
-  },
-  {
-    "slug": "marble-run",
-    "title": "Marble run",
-    "summary": "Build a wooden track that crosses over itself.",
-    "print": "img/tasks/marble-run/print.webp",
-    "facts": {
-      "Station": "Dual YAM",
-      "Time limit": "15 minutes"
-    },
-    "start": {
-      "src": "img/tasks/marble-run/initial.webp",
-      "width": 1280,
-      "height": 720
-    },
-    "goals": [
-      {
-        "src": "img/tasks/marble-run/ready.webp",
-        "width": 1280,
-        "height": 720,
-        "alt": "The finished track from the station camera"
-      }
-    ],
-    "photo": [
-      0.3,
-      0.27
-    ]
-  },
-  {
-    "slug": "study-desk",
-    "title": "Study desk",
-    "summary": "Shelve six books, open the laptop and switch on the lamp.",
-    "print": "img/tasks/study-desk/print.webp",
-    "facts": {
-      "Station": "Dual YAM",
-      "Time limit": "20 minutes"
-    },
-    "start": {
-      "src": "img/tasks/study-desk/initial.webp",
-      "width": 1280,
-      "height": 720
-    },
-    "goals": [
-      {
-        "src": "img/tasks/study-desk/desk.webp",
-        "width": 1280,
-        "height": 720,
-        "alt": "The tidy desk from the station camera"
-      }
-    ],
-    "photo": [
-      0.28,
-      0.2
-    ]
-  },
-  {
-    "slug": "spice-caddy",
-    "title": "Spice caddy",
-    "summary": "Assemble the caddy and add the three jars.",
-    "print": "img/print-caddy.webp",
-    "facts": {
-      "Station": "Dual YAM",
-      "Time limit": "15 minutes",
-      "Status": "In review"
-    },
-    "start": {
-      "src": "img/start-table.jpg",
-      "width": 1040,
-      "height": 585
-    },
-    "goals": [
-      {
-        "src": "img/goal-table.jpg",
-        "width": 1040,
-        "height": 585,
-        "alt": "The assembled caddy from the station camera"
-      },
-      {
-        "src": "img/goal-detail.jpg",
-        "width": 1280,
-        "height": 720,
-        "alt": "A close view of the assembled caddy"
       }
     ]
   }
