@@ -30,7 +30,7 @@ a { color: var(--blue); text-underline-offset: 3px; }
 .ready #film { opacity: 1; }
 .view { container-type: size; }
 .stage:not(.ready) .sheet { --h: calc(min(50cqh, 62cqw) * 1.4078); height: var(--h); width: calc(var(--h) * 1.0147); left: calc(50% - var(--h) * .5074); top: calc(47% - var(--h) * .4223); transform: rotate(-2deg); }
-.stage:not(.ready) :is(.lines, .next, .draft), .stage:not(.ready) .shade { visibility: hidden; }
+.stage:not(.ready) :is(.lines, .next), .stage:not(.ready) .shade { visibility: hidden; }
 .loader { position: absolute; left: 50%; bottom: 40px; width: 160px; height: 3px; margin-left: -80px; background: rgb(255 255 255 / .2); transition: opacity .4s; }
 .loader i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
 .ready .loader, .flat .loader { opacity: 0; }
@@ -39,7 +39,6 @@ a { color: var(--blue); text-underline-offset: 3px; }
 .stage.flat .sheet { visibility: hidden; }
 .stage.flat :is(.lines, .next, .shade) { visibility: visible; }
 .status { position: absolute; left: 0; right: 0; transform: translateY(-100%); text-align: center; font-size: clamp(17px, 1.7vw, 25px); font-weight: 500; font-variant-numeric: tabular-nums; }
-.draft { position: absolute; left: max(var(--gutter), calc(50vw - 680px + var(--gutter))); bottom: 32px; font-size: 14px; color: #fff; text-shadow: 0 0 3px rgb(0 0 0 / .8), 0 0 12px rgb(0 0 0 / .7); }
 .nav { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 22px; }
 .nav a { color: #fff; text-decoration: none; }
 .brand { display: flex; align-items: center; gap: 11px; font-weight: 600; white-space: nowrap; }
@@ -183,4 +182,4 @@ main > .purpose + section { padding-top: clamp(56px, 6vw, 88px); }
 .purpose p { max-width: 27em; text-align: center; text-wrap: balance; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.7; color: var(--body); }
 .purpose u { text-decoration: none; white-space: nowrap; padding-bottom: .36em; background: url(img/wave.svg) 50% 100% / 102% .56em no-repeat; }
 .purpose strong { font-weight: 700; color: var(--blue); white-space: nowrap; }
-@media (max-width: 860px) { .brand { gap: 7px; font-size: 16px; } .links { gap: 14px; font-size: 15px; } .draft { bottom: 84px; } }
+@media (max-width: 860px) { .brand { gap: 7px; font-size: 16px; } .links { gap: 14px; font-size: 15px; } }
