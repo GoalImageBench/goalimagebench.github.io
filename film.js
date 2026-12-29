@@ -153,6 +153,10 @@ const ASK = RESUME + 0.75, CLOCK = ASK + 1.35, RUN = CLOCK + 0.45;
 const WAIT = [["think", 30, 0.6], ["try1", 41, 1.15], ["think", 33, 0.6], ["try2", 44, 1.25], ["think", 0, 0.75]];
 WAIT.at(-1)[1] = STORY.total - STORY.frozenAt - WAIT.reduce((a, w) => a + w[1], 0);
 const OUT = RUN + WAIT.reduce((a, w) => a + w[2], 0), END = OUT + 1.35;
+// One more screen, up to LAST, scrolls the film away and brings in the page below.
+// The browser can overshoot the speed limit for a frame before we pull it back. From LAST to FREE nothing on the screen
+// depends on the scroll position, so that overshoot stays invisible. advance() skips this stretch, so nobody scrolls through it.
+const LAST = END + 1, FREE = LAST + 0.5;
 
 const wideEye = V(0, -1.18, 0.86), wideAt = V(0, 0.0, 0.02);
 const jar = V();
@@ -251,12 +255,18 @@ const over = (() => {
   scene.add(m);
   return m;
 })();
+const root = document.documentElement, page = $("page");
 const status = $("status"), white = new THREE.Color("#fff"), red = new THREE.Color("#ff6a4d");
 let innerHeightNow = 1, width = 1;
+let still = false; // the last frame of the film is on the canvas
 function resize() {
+  still = false;
   const b = canvas.parentElement.getBoundingClientRect();
   innerHeightNow = b.height; width = b.width;
-  hero.style.height = `${(END + 1) * b.height}px`;
+  hero.style.height = `${(FREE + 1) * b.height}px`;
+  // From END to FREE both screens are stuck in place and slide() moves them, so the speed limit holds there too.
+  root.style.setProperty("--hold", `${(FREE - END) * b.height}px`);
+  root.style.setProperty("--screen", `${b.height}px`);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setSize(b.width, b.height, false);
   camera.aspect = b.width / b.height;
@@ -264,7 +274,7 @@ function resize() {
 addEventListener("resize", resize);
 resize();
 
-const scrolled = () => clamp(scrollY / innerHeightNow, 0, END);
+const scrolled = () => clamp(scrollY / innerHeightNow, 0, LAST);
 function draw(u) {
   const cx = width / 2, cy = innerHeightNow / 2, minutes = STORY.frozenAt;
   let dim = 0, night = 0, o = [0, 0, 0], sheet = [0, 0, 0, 0.5, 0], time = 0, note = "", end = 0, small = ramp(u, WORK - 0.05, WORK + 0.05), big = 0;
@@ -338,60 +348,98 @@ function draw(u) {
 }
 // Fast scrolling must not turn the film into flicker. The playhead has a top speed, in screens per second, and the
 // page may run only LEAD ahead of it. The view is pinned, so holding the page back is not visible as a jump.
-const LEAD = 0.35, pace = u => (u > WORK - 0.1 && u < FREEZE ? 0.8 : 1.25), REWIND = 2.2;
-let visible = true, inside = null, jump = null; // jump: a deliberate leap, such as a menu link
+const LEAD = 0.35, pace = u => (u > END ? 1.2 : u > WORK - 0.1 && u < FREEZE ? 0.8 : 1.25), REWIND = 2.2;
+let visible = true, inside = null, jump = null, aim = null; // jump: a deliberate leap; aim: the section the address names
+let leaf = 0; // how far the page below has come in, from 0 to 1
 new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; }).observe(canvas);
 const go = u => scrollTo({ top: u * innerHeightNow, behavior: "instant" });
 const leap = () => { jump = { y: scrollY, still: 0 }; };
+const settle = () => { now = scrolled(); inside = scrollY / innerHeightNow < FREE - 0.002; slide(); };
+function slide() {
+  const h = Math.max(innerHeightNow, innerHeight), y = scrollY;
+  leaf = clamp((now - END) / (LAST - END));
+  const off = leaf === 1 ? 0 : Math.max(0, y - FREE * innerHeightNow) - Math.max(0, END * innerHeightNow - y); // outside the stuck range
+  const up = Math.round(leaf * h * devicePixelRatio) / devicePixelRatio; // whole pixels keep the picture and text steady
+  page.style.transform = leaf === 1 && !off ? "" : `translateY(${h - up + off}px)`;
+  canvas.parentElement.style.transform = leaf === 0 ? "" : `translateY(${-up}px)`;
+  page.style.willChange = canvas.parentElement.style.willChange = now > END - 0.5 && leaf < 1 ? "transform" : "";
+  page.style.visibility = leaf === 0 ? "hidden" : "";
+}
+// Go straight to a part of the page below the film.
+function showPart(el) {
+  const y = el.getBoundingClientRect().top - page.getBoundingClientRect().top;
+  go(FREE + (el.id === "purpose" ? 0 : y / innerHeightNow));
+  jump = null;
+  settle();
+}
+window.showPart = showPart;
+function release() { // the page has arrived: move on to where scrolling is free, keeping any scroll beyond LAST
+  go(FREE + Math.max(0, scrollY / innerHeightNow - LAST));
+  now = LAST;
+  inside = false;
+}
 function advance(dt) {
-  const past = scrollY / innerHeightNow, u = scrolled();
+  let past = scrollY / innerHeightNow, u = scrolled();
   now ??= u;
-  inside ??= past <= END;
+  inside ??= past < FREE - 0.002;
   if (jump) {
     // Leave the picture alone while the page travels, then fade in wherever it stops.
     jump.still = scrollY === jump.y ? jump.still + dt : 0;
     jump.y = scrollY;
     if (jump.still < 0.35) return;
     jump = null;
-    inside = past <= END;
-    if (inside && Math.abs(u - now) > LEAD) canvas.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: "ease-out" });
-    now = u;
+    if (aim) { showPart(aim); aim = null; return; }
+    if (past < FREE && Math.abs(u - now) > LEAD) canvas.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: "ease-out" });
+    settle();
     return;
   }
-  if (calm) { now = u; return; }
-  if (inside && past > now + LEAD && now < END - LEAD) go(now + LEAD);
-  else if (inside && past < now - LEAD) go(now - LEAD);
-  inside = scrollY / innerHeightNow <= END;
-  if (!inside) { now = END; return; }
-  const step = (scrolled() - now) * (1 - Math.exp(-dt * 9));
-  now += Math.min(Math.max(step, -REWIND * dt), pace(now) * dt);
+  if (!inside) {
+    if (past >= FREE - 0.002) { now = LAST; return; }
+    go(LAST - (FREE - past)); // scrolling back up into the film
+    inside = true;
+    past = scrollY / innerHeightNow;
+  }
+  if (calm) { now = scrolled(); if (now >= LAST - 0.002) release(); return; }
+  const most = Math.min(now + LEAD, LAST);
+  if (past > most) go(most);
+  else if (past < now - LEAD) go(now - LEAD);
+  const step = (scrolled() - now) * (1 - Math.exp(-dt * (now > END ? 14 : 9)));
+  now += Math.min(Math.max(step, -(now > END ? pace(now) : REWIND) * dt), pace(now) * dt);
+  if (now > LAST - 0.003) release();
 }
 function loop(ms) {
   const dt = Math.min((ms - last) / 1000 || 0, 0.1);
   last = ms;
   advance(dt);
-  if (visible) draw(now);
+  if (!jump) slide();
+  if (leaf < 1 && (visible || leaf > 0) && !(still && now >= END)) { draw(Math.min(now, END)); still = now >= END; }
   requestAnimationFrame(loop);
 }
 // Links that cross the film go straight there. Travelling through it would be the flicker we avoid.
 document.addEventListener("click", e => {
   const link = e.target.closest?.('a[href^="#"]'), to = link && document.querySelector(link.hash);
-  if (!to || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || (to !== hero && scrollY > END * innerHeightNow)) return;
+  if (!to || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || (to !== hero && scrollY >= (FREE - 0.002) * innerHeightNow)) return;
   e.preventDefault();
   window.releasePage?.(true);
   history.pushState(null, "", link.hash);
-  to.scrollIntoView({ behavior: "instant" });
-  jump = null;
-  now = scrolled();
-  inside = scrollY / innerHeightNow <= END;
+  if (to === hero) { go(0); jump = null; settle(); } else showPart(to);
   if (!calm) document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
 });
 addEventListener("keydown", e => { if (e.key === "Home" || e.key === "End") leap(); });
-document.addEventListener("focusin", e => { if (!hero.contains(e.target)) leap(); });
-for (const e of ["hashchange", "popstate"]) addEventListener(e, leap);
+document.addEventListener("focusin", e => { if (page.contains(e.target) && scrollY < (FREE - 0.002) * innerHeightNow) showPart(e.target); });
+addEventListener("popstate", leap);
+addEventListener("hashchange", () => { const to = $(location.hash.slice(1)); if (page.contains(to)) showPart(to); else leap(); });
 await renderer.compileAsync(scene, camera);
-now = scrolled();
-draw(now);
+root.classList.add("filmed");
+settle();
+if (location.hash && location.hash !== "#stage") {
+  // Opened on a link further down: go there now, and line up once more when the page has settled.
+  aim = $(location.hash.slice(1));
+  if (aim) showPart(aim);
+  for (const e of ["wheel", "touchstart", "keydown"]) addEventListener(e, () => { aim = null; }, { once: true, passive: true });
+  leap();
+}
+draw(Math.min(now, END));
 hero.classList.add("ready");
 setTimeout(() => window.releasePage?.(), calm ? 0 : 900); // after the scene has faded in
 requestAnimationFrame(loop);

@@ -139,7 +139,7 @@
     const i = tasks.findIndex(t => location.hash === `#task-${t.slug}`);
     if (i < 0 || opened?.task === tasks[i]) return;
     if (i >= FIRST) showAll();
-    buttons[i].scrollIntoView({ behavior: "instant" });
+    if (window.showPart) showPart(buttons[i]); else buttons[i].scrollIntoView({ behavior: "instant" });
     open(tasks[i], buttons[i]);
   };
   addEventListener("hashchange", follow);
