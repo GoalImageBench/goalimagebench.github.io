@@ -28,7 +28,6 @@ const METRICS = {
 };
 const show = v => v.toFixed(2);
 const ranks = document.getElementById("ranks");
-document.getElementById("waiting").hidden = scored.length > 0;
 ranks.classList.toggle("unranked", !scored.length);
 const rows = AGENTS.map(a => {
   const li = document.createElement("li"), done = scored.includes(a);

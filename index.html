@@ -80,7 +80,6 @@
   <section class="wrap" id="tasks">
     <div class="head">
       <h2>Tasks <small>(click to expand)</small></h2>
-      <p>The robot sees photos of the finished result and works out the rest.</p>
     </div>
     <div class="wall" id="wall"></div>
     <button class="more" id="more" type="button" hidden></button>
@@ -117,7 +116,6 @@
         </figure>
       </div>
       <ol class="ranks" id="ranks"></ol>
-      <p class="waiting" id="waiting">No results yet.</p>
     </div>
   </section>
 
@@ -130,25 +128,28 @@
   </section>
 
   <section class="wrap" id="contribute">
-    <div class="head">
+    <div class="intro">
       <h2>Contribute a task</h2>
       <p>Show a robot a picture of something it still struggles to do.</p>
     </div>
     <div class="give">
-      <dl class="rules">
-        <div><dt>The image matters</dt><dd>The goal is hard to put into words.</dd></div>
-        <div><dt>It can be solved</dt><dd>Your own solution scores 1.0 twice.</dd></div>
-        <div><dt>It can be measured</dt><dd>Partial work earns partial credit.</dd></div>
-        <div><dt>It is hard</dt><dd>Astra-6.3 High or Opus-5.6 High scores below 0.4.</dd></div>
-      </dl>
       <div>
-        <div class="code"><button type="button" data-copy="commands">Copy</button>
-<pre tabindex="0"><code id="commands"><span>git clone https://github.com/GoalImageBench/goal-image-bench.git</span>
-cd goal-image-bench
-uv sync --frozen
-source .venv/bin/activate
-gib new my_task --station dual_yam</code></pre></div>
-        <p class="next-steps">Next: <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/CONTRIBUTING.md#renderer-setup">set up the renderer</a>, <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/docs/authoring.md">build the task</a>, <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/CONTRIBUTING.md#checklist-before-submission">submit it</a>.</p>
+        <h3>What makes a good task</h3>
+        <dl class="rules">
+          <div><dt><img src="img/tasks/tengwang-pavilion/print.webp" width="930" height="916" loading="lazy" alt="">The image matters</dt><dd>The goal is hard to put into words.</dd></div>
+          <div><dt><svg viewBox="0 0 88 56" aria-hidden="true"><rect class="f" y="40" width="88" height="12"/><path class="i s" d="M17.4 32.3Q17.4 32.8 16.8 33.1Q16.1 33.4 15.9 33.4Q15.7 33.4 15.3 33.2Q14.9 33 14.8 32.8Q14.2 30.9 13.9 29.2Q13.6 27.6 13.4 26Q13.2 24.4 13 22.9Q12.8 21.2 12.6 19.4Q12.2 19.5 11.5 19.9Q10.9 20.4 10.2 20.8Q9.6 21.2 9.1 21.5Q8.6 21.9 8.5 21.9Q8.3 21.9 8.2 21.5Q8.1 21.1 8.1 20.9Q8.1 20.9 8.2 20.6Q8.2 20.4 8.3 20.2Q8.4 20.1 9.2 19.5Q9.9 18.9 10.7 18.1Q11.6 17.3 12.2 16.5Q12.9 15.8 12.9 15.3Q12.9 14.9 13.2 14.8Q13.4 14.7 13.6 14.7Q13.9 14.7 14.2 15Q14.5 15.3 14.6 15.8Q14.8 16.2 14.8 16.7Q14.9 17.1 14.9 17.4Q14.9 20 15.1 21.8Q15.3 23.6 15.7 25.2Q15.9 26.9 16.2 28.2Q16.5 29.4 16.7 30.2Q17 31.1 17.2 31.5Q17.4 32 17.4 32.3ZM25.7 30.8Q25.7 31.1 25.4 31.4Q25.1 31.6 24.7 31.9Q24.3 32.1 24 32.2Q23.6 32.4 23.6 32.4Q23.1 32.4 22.9 32.1Q22.7 31.9 22.5 31.6Q22.4 31.4 22.4 31.1Q22.4 30.9 22.4 30.8Q22.4 30.6 22.5 30.2Q22.6 29.9 22.8 29.6Q23 29.3 23.2 29.1Q23.5 28.9 23.9 28.9Q24.5 28.9 25.1 29.4Q25.7 29.9 25.7 30.8ZM43.7 22.1Q43.7 24.2 43.2 25.7Q42.7 27.2 41.9 28.3Q41.1 29.4 40.1 30.1Q39.2 30.8 38.2 31.1Q37.4 31.5 36.6 31.6Q35.9 31.8 35.6 31.8Q34.5 31.8 33.4 31.3Q32.4 30.8 31.6 29.9Q30.8 28.9 30.3 27.7Q29.8 26.5 29.8 25.1Q29.8 23.9 30.1 22.7Q30.4 21.5 30.7 20.5Q31.1 19.5 31.4 18.7Q31.7 17.9 31.7 17.4Q31.7 17.3 31.6 17.1Q31.6 17 31.6 16.8Q31.6 16.6 31.8 16.4Q32.2 16.1 32.4 15.9Q32.7 15.8 33 15.8Q33.3 15.8 34 16Q34.6 16.1 34.9 16.1Q35.1 16.1 35.4 16.1Q35.8 16.1 36.1 16.1Q36.5 16.1 36.9 16Q37.6 16 38.7 16.2Q39.9 16.4 41 17.1Q42.1 17.8 42.9 18.9Q43.7 20.1 43.7 22.1ZM35.9 29.4Q37.2 29.4 38.2 28.9Q39.3 28.3 40 27.3Q40.8 26.3 41.1 25Q41.5 23.6 41.5 22.2Q41.5 21.1 41.1 20.3Q40.7 19.5 40 19Q39.4 18.5 38.6 18.3Q37.8 18 37.1 18Q36.1 18 35.3 18.2Q34.6 18.4 33.7 18.4Q33.6 18.8 33.3 19.5Q33.1 20.3 32.8 21.1Q32.6 21.9 32.4 22.7Q32.2 23.5 32.2 24.1Q32.2 24.9 32.3 25.8Q32.5 26.8 32.9 27.6Q33.2 28.4 34 28.9Q34.7 29.4 35.9 29.4Z"/><path class="i" transform="translate(50.25 6) scale(0.86)" d="M1.2 14.6c1.6-1.7 3.3-2.1 4.5-.6 1.9 2.3 3.3 5 4.8 7.9C15.300 13.500 21.600 6.100 30.200.5c1.200-.8 2.300.4 1.300 1.500C24 9.800 18.200 18.300 13.400 28c-1 2-3.700 2.100-4.600 0C7 23.800 4.900 20 1.700 16.900.9 16.200.6 15.300 1.200 14.600z"/></svg>It can be solved</dt><dd>Your own solution scores 1.0 twice.</dd></div>
+          <div><dt><svg viewBox="0 0 88 56" aria-hidden="true"><rect class="f" x="0.0" y="22" width="20.5" height="12"/><rect class="f" x="22.5" y="22" width="20.5" height="12"/><rect class="t" x="45.0" y="22" width="20.5" height="12"/><rect class="t" x="67.5" y="22" width="20.5" height="12"/></svg>It can be measured</dt><dd>Partial work earns partial credit.</dd></div>
+          <div><dt><svg viewBox="0 0 88 56" aria-hidden="true"><rect class="t" y="22" width="88" height="12"/><rect class="f" y="22" width="24" height="12"/><path class="m" d="M35.2 13v30"/></svg>It is hard</dt><dd>Astra-6.3 High or Opus-5.6 High scores below 0.4.</dd></div>
+        </dl>
+      </div>
+      <div class="how">
+        <h3>How to contribute</h3>
+        <ol class="steps">
+          <li><a href="https://github.com/GoalImageBench/goal-image-bench/fork">Fork</a> our repository (main branch only).</li>
+          <li>Build your task in your fork by following <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</li>
+          <li>Open a pull request to our <code>task</code> branch.</li>
+        </ol>
+        <a class="repo" href="https://github.com/GoalImageBench/goal-image-bench"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GoalImageBench/goal-image-bench</a>
       </div>
     </div>
   </section>
