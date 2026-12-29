@@ -1,5 +1,214 @@
 [
   {
+    "slug": "tengwang-pavilion",
+    "title": "Tengwang Pavilion",
+    "summary": "Stack eight wooden sections into a pavilion.",
+    "print": "img/tasks/tengwang-pavilion/print.webp",
+    "facts": {
+      "Station": "Dual YAM",
+      "Time limit": "15 minutes"
+    },
+    "start": {
+      "src": "img/tasks/tengwang-pavilion/initial.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/tengwang-pavilion/joinery.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "Walls and gates locked at the corners"
+      },
+      {
+        "src": "img/tasks/tengwang-pavilion/pavilion.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The finished pavilion up close"
+      },
+      {
+        "src": "img/tasks/tengwang-pavilion/observe.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The finished pavilion from the station camera"
+      }
+    ],
+    "compare": 2,
+    "photo": [
+      0.28,
+      0.25
+    ]
+  },
+  {
+    "slug": "watch-assembly",
+    "title": "Watch assembly",
+    "summary": "Fit the gears, bridge and crown into an oversized watch.",
+    "print": "img/tasks/watch-assembly/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "10 minutes"
+    },
+    "start": {
+      "src": "img/tasks/watch-assembly/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/watch-assembly/gear_train.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "The gears in place"
+      },
+      {
+        "src": "img/tasks/watch-assembly/bridge_and_socket.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "The bridge over the gears"
+      },
+      {
+        "src": "img/tasks/watch-assembly/bridge_and_crown.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "The finished watch up close"
+      },
+      {
+        "src": "img/tasks/watch-assembly/station.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "The finished watch from the station camera"
+      }
+    ],
+    "compare": 3,
+    "photo": [
+      0.28,
+      0.44
+    ]
+  },
+  {
+    "slug": "keystone-bridge",
+    "title": "Keystone bridge",
+    "summary": "Build an arch from fifteen loose pieces that stands on its own.",
+    "print": "img/tasks/keystone-bridge/print.webp",
+    "facts": {
+      "Station": "Dual YAM",
+      "Time limit": "15 minutes"
+    },
+    "start": {
+      "src": "img/tasks/keystone-bridge/initial.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/keystone-bridge/centering.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The arch before the last stone"
+      },
+      {
+        "src": "img/tasks/keystone-bridge/crossing.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The finished bridge up close"
+      },
+      {
+        "src": "img/tasks/keystone-bridge/profile.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The finished bridge from the station camera"
+      }
+    ],
+    "compare": 2,
+    "photo": [
+      0.28,
+      0.27
+    ]
+  },
+  {
+    "slug": "rainbow-rattle",
+    "title": "Rainbow rattle",
+    "summary": "Join two wheels with twelve colored rods and trap two balls inside.",
+    "print": "img/tasks/rainbow-rattle/print.webp",
+    "facts": {
+      "Station": "Dual YAM",
+      "Time limit": "15 minutes"
+    },
+    "start": {
+      "src": "img/tasks/rainbow-rattle/initial.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/rainbow-rattle/rattle.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The finished rattle from the station camera"
+      },
+      {
+        "src": "img/tasks/rainbow-rattle/open_intermediate.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The rods and balls before the second wheel goes on"
+      }
+    ]
+  },
+  {
+    "slug": "marble-run",
+    "title": "Marble run",
+    "summary": "Build a wooden track that crosses over itself.",
+    "print": "img/tasks/marble-run/print.webp",
+    "facts": {
+      "Station": "Dual YAM",
+      "Time limit": "15 minutes"
+    },
+    "start": {
+      "src": "img/tasks/marble-run/initial.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/marble-run/ready.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The finished track from the station camera"
+      }
+    ],
+    "photo": [
+      0.3,
+      0.27
+    ]
+  },
+  {
+    "slug": "study-desk",
+    "title": "Study desk",
+    "summary": "Shelve six books, open the laptop and switch on the lamp.",
+    "print": "img/tasks/study-desk/print.webp",
+    "facts": {
+      "Station": "Dual YAM",
+      "Time limit": "20 minutes"
+    },
+    "start": {
+      "src": "img/tasks/study-desk/initial.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/study-desk/desk.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "The tidy desk from the station camera"
+      }
+    ],
+    "photo": [
+      0.28,
+      0.2
+    ]
+  },
+  {
     "slug": "spice-caddy",
     "title": "Spice caddy",
     "summary": "Assemble the caddy and add the three jars.",
@@ -7,7 +216,7 @@
     "facts": {
       "Station": "Dual YAM",
       "Time limit": "15 minutes",
-      "Status": "In development"
+      "Status": "In review"
     },
     "start": {
       "src": "img/start-table.jpg",

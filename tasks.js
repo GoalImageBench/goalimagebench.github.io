@@ -1,5 +1,6 @@
 // The task wall. tasks.json holds the text of every task. Its pictures load only when a task is opened.
-// A task whose first goal image shares the camera of "start" gets the draggable comparison.
+// "compare" is the index of the goal image that shares the camera of "start". It defaults to the first one.
+// "photo" is where the draggable photo starts, as fractions of the scene from the left and the top.
 (async () => {
   const FIRST = 15; // photos shown before "Show all"
   const wall = document.getElementById("wall"), more = document.getElementById("more");
@@ -17,13 +18,13 @@
 
   // The goal photo is registered with the live view, so it shows the finished state of whatever lies beneath it.
   function comparison(task) {
-    const goal = picture({ ...task.goals[0], alt: "" });
+    const goal = picture({ ...task.goals[task.compare ?? 0], alt: "" });
     const photo = make("div", { className: "window", tabIndex: 0 }, goal);
     photo.setAttribute("role", "group");
     photo.setAttribute("aria-label", "Goal photo. Use the arrow keys to move it across the scene.");
     const stage = make("div", { className: "compare" }, picture({ ...task.start, alt: `Starting scene: ${task.title}` }), photo);
     stage.style.aspectRatio = `${task.start.width} / ${task.start.height}`;
-    let at = null, grab = null; // at: photo position as a fraction of the scene
+    let at = task.photo ? { x: task.photo[0], y: task.photo[1] } : null, grab = null; // at: photo position as a fraction of the scene
     const draw = () => {
       const w = stage.clientWidth, h = stage.clientHeight;
       if (!w || !h) return;
@@ -114,7 +115,8 @@
     return b;
   });
   wall.append(...buttons);
-  for (let i = 0, n = Math.max(1, 5 - tasks.length); i < n; i++) {
+  // Blank photos fill the wall to two full rows, and there is always at least one.
+  for (let i = 0, n = Math.max(1, 10 - tasks.length); i < n; i++) {
     wall.append(make("a", { className: "photo", href: "#contribute" }, print(`img/blank-${[0, 3, 1, 2][i % 4]}.webp`, "Open slot. Contribute a task.")));
   }
   const showAll = () => { buttons.forEach(b => (b.hidden = false)); more.hidden = true; };
