@@ -53,7 +53,7 @@
       draw();
     });
     new ResizeObserver(draw).observe(stage);
-    return make("div", {}, stage, make("p", { className: "note", textContent: "Drag the photo to compare the goal with the starting scene." }));
+    return make("div", {}, stage, make("p", { className: "note", textContent: "Drag the photo to compare." }));
   }
 
   function build(task) {
@@ -64,8 +64,7 @@
     const facts = make("dl", {}, ...Object.entries({ ...task.facts, "Goal images": task.goals.length }).map(([k, v]) => make("div", {}, make("dt", { textContent: k }), make("dd", { textContent: v }))));
     const goals = make("div", { className: "goals" }, ...task.goals.map((g, i) => picture({ ...g, alt: `Goal image ${i + 1}: ${g.alt}` })));
     const panel = make("article", { className: "viewer", id: `panel-${task.slug}` }, comparison(task),
-      make("div", { className: "facts" }, make("h3", { textContent: task.title }), make("p", { textContent: task.summary }), facts, goals,
-        make("p", { className: "note", textContent: "The agent receives the goal images without the photo treatment." })), close);
+      make("div", { className: "facts" }, make("h3", { textContent: task.title }), make("p", { textContent: task.summary }), facts, goals), close);
     panel.setAttribute("aria-label", task.title);
     return panel;
   }

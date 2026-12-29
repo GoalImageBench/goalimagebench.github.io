@@ -10,36 +10,47 @@ for (const button of document.querySelectorAll("[data-copy]")) button.addEventLi
   setTimeout(() => (button.textContent = "Copy"), 1600);
 });
 
-// Leaderboard. Put released results in RESULTS as { name, progress, minutes }, both averaged over tasks.
-const RESULTS = [];
-const agents = RESULTS.map(a => ({ ...a, speed: a.progress / a.minutes }));
-const fastest = Math.max(...agents.map(a => a.speed));
-// Provisional: geometric mean of final progress and efficiency relative to the fastest agent.
-for (const a of agents) a.overall = Math.sqrt(a.progress * (a.speed / fastest));
+// Leaderboard. When a result is released, add progress and efficiency to its entry, both from 0 to 1 and averaged over tasks.
+// progress: the score at the end of the run. efficiency: the area under the progress curve from the start to the time
+// limit, divided by the time limit. The last score holds from the end of the run to the limit.
+const AGENTS = [
+  { model: "GPT-6.3-Astra", effort: "high", harness: "Codex", logo: "openai" },
+  { model: "Opus-5.6", effort: "high", harness: "Claude Code", logo: "claude" },
+  { model: "Gemini-4-Neon", effort: "high", harness: "Antigravity CLI", logo: "gemini" },
+  { model: "DeepSeek-V4.1", effort: "high", harness: "OpenCode", logo: "deepseek" },
+];
+const scored = AGENTS.filter(a => a.progress >= 0 && a.efficiency >= 0);
+for (const a of scored) a.overall = (a.progress + a.efficiency) / 2;
 const METRICS = {
-  overall: { name: "Overall", text: "Final progress and efficiency combined. An agent has to do well on both to rank high.", top: 1, show: v => v.toFixed(2) },
-  progress: { name: "Final progress", text: "How much of the goal is achieved when the run ends, from 0 to 1.", top: 1, show: v => v.toFixed(2) },
-  speed: { name: "Efficiency", text: "Progress gained per minute of waiting.", top: fastest, show: v => v.toFixed(3) + "<small>/min</small>" },
+  overall: { name: "Overall", text: "The average of how far and how fast." },
+  progress: { name: "Final progress", text: "How far: the score when the run ends." },
+  efficiency: { name: "Efficiency", text: "How fast: the share of the chart under the curve. Early progress counts for more." },
 };
+const show = v => v.toFixed(2);
 const ranks = document.getElementById("ranks");
-if (!agents.length) ranks.innerHTML = '<li class="none"><b class="place"></b><span class="who">Astra High</span><div class="track"><i></i></div><p>No results yet. Scores will appear with the first task release.</p></li>';
-const rows = agents.map(a => {
-  const li = document.createElement("li");
-  li.innerHTML = `<b class="place"></b><span class="who">${a.name}</span><div class="track"><i></i></div><b class="value"></b><span class="rest"></span>`;
+document.getElementById("waiting").hidden = scored.length > 0;
+ranks.classList.toggle("unranked", !scored.length);
+const rows = AGENTS.map(a => {
+  const li = document.createElement("li"), done = scored.includes(a);
+  li.innerHTML = `<b class="place"></b><div class="who"><img src="img/models/${a.logo}.svg" width="26" height="26" alt=""><b>${a.model}</b> <span class="effort">(${a.effort})</span><span class="with">+ ${a.harness}</span></div><div class="track"><i></i></div><b class="value">${done ? "" : "Pending"}</b>${done ? '<span class="rest"></span>' : ""}`;
+  li.classList.toggle("pending", !done);
   ranks.append(li);
-  return { a, li };
+  return { a, li, done };
 });
 function rank(key) {
   const m = METRICS[key];
   document.getElementById("meaning").textContent = m.text;
+  document.getElementById("curve").dataset.show = key;
   document.querySelectorAll("[data-metric]").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === key));
   const from = rows.map(r => r.li.getBoundingClientRect().top);
-  [...rows].sort((x, y) => y.a[key] - x.a[key]).forEach((r, i) => {
+  // Agents without a result keep their listed order below the ranked ones.
+  [...rows].sort((x, y) => y.done - x.done || (x.done ? y.a[key] - x.a[key] : 0)).forEach((r, i) => {
     ranks.append(r.li);
+    if (!r.done) return;
     r.li.querySelector(".place").textContent = i + 1;
-    r.li.querySelector(".track i").style.width = (r.a[key] / m.top) * 100 + "%";
-    r.li.querySelector(".value").innerHTML = m.show(r.a[key]);
-    r.li.querySelector(".rest").innerHTML = Object.keys(METRICS).filter(k => k !== key).map(k => `<span>${METRICS[k].name} <b>${METRICS[k].show(r.a[k])}</b></span>`).join("");
+    r.li.querySelector(".track i").style.width = r.a[key] * 100 + "%";
+    r.li.querySelector(".value").textContent = show(r.a[key]);
+    r.li.querySelector(".rest").innerHTML = Object.keys(METRICS).filter(k => k !== key).map(k => `<span>${METRICS[k].name} <b>${show(r.a[k])}</b></span>`).join("");
   });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   rows.forEach((r, i) => {

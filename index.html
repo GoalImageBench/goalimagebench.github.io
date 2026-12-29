@@ -81,7 +81,7 @@
   <section class="wrap" id="tasks">
     <div class="head">
       <h2>Tasks <small>(click to expand)</small></h2>
-      <p>Each task gives an RUA one or more photos of the finished result. The first set is being collected, and the blank photos are waiting for yours.</p>
+      <p>The robot sees photos of the finished result and works out the rest.</p>
     </div>
     <div class="wall" id="wall"></div>
     <button class="more" id="more" type="button" hidden></button>
@@ -90,73 +90,66 @@
 
   <section class="board" id="leaderboard">
     <div class="wrap">
-      <div class="head">
-        <h2>How far, and how fast?</h2>
-        <p>A robot that gets everything right after an hour and one that gives up after a minute are both hard to live with. The leaderboard can rank agents by either measure or by both together.</p>
+      <div class="scoring">
+        <div>
+          <h2>How far, and how fast?</h2>
+          <p class="why">A robot that takes an hour to get it right is still hard to live with.</p>
+          <div class="tabs" role="group" aria-label="Rank agents by">
+            <button type="button" data-metric="overall" aria-pressed="true">Overall</button>
+            <button type="button" data-metric="progress" aria-pressed="false">Final progress</button>
+            <button type="button" data-metric="efficiency" aria-pressed="false">Efficiency</button>
+          </div>
+          <p class="meaning" id="meaning" aria-live="polite"></p>
+        </div>
+        <figure class="curve" id="curve">
+          <div class="plot" role="img" aria-label="Example run. Progress rises to 0.60, the agent submits early, and the score holds until the time limit. Final progress is 0.60. Efficiency, the share of the area under the curve, is 0.34.">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="area" d="M12 100C19 100 19 80 26 80H38C45 80 45 60 52 60H60C66 60 66 40 72 40H100V100Z"/>
+              <path class="line" d="M0 100H12C19 100 19 80 26 80H38C45 80 45 60 52 60H60C66 60 66 40 72 40"/>
+              <path class="line hold" d="M72 40H100"/>
+            </svg>
+            <i class="dot"></i>
+            <b class="far">Final progress <span>0.60</span></b>
+            <b class="fast">Efficiency <span>0.34</span></b>
+            <em class="one">1</em><em class="zero">0</em><em class="limit">Time limit</em>
+          </div>
+          <div class="strip" aria-hidden="true"><i style="left:12%;width:14%"></i><i style="left:38%;width:14%"></i><i style="left:60%;width:12%"></i><em>Submitted</em></div>
+          <figcaption>Example run <span class="think">Thinking</span> <span class="move">Moving</span></figcaption>
+        </figure>
       </div>
-      <div class="tabs" role="group" aria-label="Rank agents by">
-        <button type="button" data-metric="overall" aria-pressed="true">Overall</button>
-        <button type="button" data-metric="progress" aria-pressed="false">Final progress</button>
-        <button type="button" data-metric="speed" aria-pressed="false">Efficiency</button>
-      </div>
-      <p class="meaning" id="meaning" aria-live="polite"></p>
       <ol class="ranks" id="ranks"></ol>
-      <p class="note">Maintainers verify each task and rerun it independently before publishing a result.</p>
+      <p class="waiting"><span id="waiting">No results yet. </span>Maintainers rerun every result before listing it.</p>
     </div>
   </section>
 
-  <section class="wrap" id="evaluation">
-    <div class="head">
-      <h2>Evaluation</h2>
-      <p>The agent sees the goal images and a live camera view. It sends robot commands, receives updated images and keeps going until it submits or time runs out.</p>
-    </div>
-    <div class="columns">
-      <div><h3>How far did it get?</h3><p>Every task has a score from 0 to 1 with partial credit. The scorer can inspect object poses and contacts that the agent cannot see, so it can tell a stable assembly from one the gripper is still holding up.</p></div>
-      <div><h3>How long did it take?</h3><p>The clock covers reasoning, camera feedback and robot motion. It counts overlapping work once and leaves out delays from running the simulator.</p></div>
-    </div>
-    <figure class="clock">
-      <div class="lanes" role="img" aria-label="Illustrative timeline. Reasoning and robot motion partly overlap, and the evaluation clock counts the overlap once.">
-        <div class="lane"><b>Reasoning</b><div><i style="left:0;width:17%"></i><i style="left:33%;width:13%"></i><i style="left:60%;width:9%"></i></div></div>
-        <div class="lane"><b>Robot motion</b><div><i style="left:12%;width:20%"></i><i style="left:42%;width:17%"></i><i style="left:66%;width:14%"></i></div></div>
-        <div class="lane camera"><b>Camera feedback</b><div><i style="left:32%;width:1%"></i><i style="left:59%;width:1%"></i><i style="left:80%;width:1%"></i></div></div>
-        <div class="lane total"><b>Your wait</b><div><i style="left:0;width:81%"></i></div></div>
-        <div class="deadline"><span>Deadline</span></div>
-      </div>
-      <figcaption class="note">This timeline is an illustration, not a recorded run.</figcaption>
-    </figure>
-    <h3 class="sub">Stations</h3>
+  <section class="wrap" id="stations">
+    <h2>Two stations</h2>
     <div class="stations">
-      <figure class="four"><img src="img/franka.jpg" width="1440" height="1080" loading="lazy" alt="A white Franka Panda arm behind an empty wooden table"><figcaption><strong>Franka Panda</strong> One arm with an 80 mm Panda Hand and an external camera.</figcaption></figure>
-      <figure class="wide"><img src="img/dual_yam.jpg" width="1920" height="1080" loading="lazy" alt="Two YAM arms on either side of an empty wooden table"><figcaption><strong>Dual YAM</strong> Two I2RT YAM arms with an external camera and a camera on each wrist.</figcaption></figure>
+      <figure class="four"><img src="img/franka.jpg" width="1440" height="1080" loading="lazy" alt="A white Franka Panda arm behind an empty wooden table"><figcaption><strong>Franka Panda</strong> One arm, one camera</figcaption></figure>
+      <figure class="wide"><img src="img/dual_yam.jpg" width="1920" height="1080" loading="lazy" alt="Two YAM arms on either side of an empty wooden table"><figcaption><strong>Dual YAM</strong> Two arms, three cameras</figcaption></figure>
     </div>
   </section>
 
   <section class="wrap" id="contribute">
     <div class="head">
       <h2>Contribute a task</h2>
-      <p>What can you show a robot in a picture that it still struggles to do? Design the scene, the goal images, the deadline and the scoring rules.</p>
+      <p>Show a robot a picture of something it still struggles to do.</p>
     </div>
     <div class="give">
       <dl class="rules">
-        <div><dt>The image matters</dt><dd>The picture shows a shape, arrangement or spatial relationship that is hard to specify precisely in words alone.</dd></div>
-        <div><dt>It can be solved</dt><dd>Your reference solution scores 1.0 twice using only the public robot commands.</dd></div>
-        <div><dt>It can be measured</dt><dd>A reachable intermediate state earns meaningful partial credit.</dd></div>
-        <div><dt>It is hard</dt><dd>One validated run with Astra-6.3 High x Codex or Opus-5.6 High x Claude Code scores below 0.4 before rounding.</dd></div>
+        <div><dt>The image matters</dt><dd>The goal is hard to put into words.</dd></div>
+        <div><dt>It can be solved</dt><dd>Your own solution scores 1.0 twice.</dd></div>
+        <div><dt>It can be measured</dt><dd>Partial work earns partial credit.</dd></div>
+        <div><dt>It is hard</dt><dd>Astra-6.3 High or Opus-5.6 High scores below 0.4.</dd></div>
       </dl>
       <div>
         <div class="code"><button type="button" data-copy="commands">Copy</button>
 <pre tabindex="0"><code id="commands"><span>git clone https://github.com/GoalImageBench/goal-image-bench.git</span>
 cd goal-image-bench
 uv sync --frozen
-uv venv --python 3.11 .venv-isaac
-uv pip install --python .venv-isaac/bin/python \
-  --extra-index-url https://pypi.nvidia.com 'isaacsim[all,extscache]==5.0.0.0'
-uv pip install --python .venv-isaac/bin/python 'warp-lang==1.8.1'
 source .venv/bin/activate
-gib doctor
-gib new my_task --station dual_yam
-gib preview tasks/my_task</code></pre></div>
-        <p class="note">You need Linux, an NVIDIA RTX GPU and Python 3.12. See <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/CONTRIBUTING.md#renderer-setup">renderer setup</a> for the NVIDIA license step. Read the <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/docs/authoring.md">author guide</a> and <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/CONTRIBUTING.md#checklist-before-submission">submission checklist</a>.</p>
+gib new my_task --station dual_yam</code></pre></div>
+        <p class="next-steps">Next: <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/CONTRIBUTING.md#renderer-setup">set up the renderer</a>, <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/docs/authoring.md">build the task</a>, <a href="https://github.com/GoalImageBench/goal-image-bench/blob/main/CONTRIBUTING.md#checklist-before-submission">submit it</a>.</p>
       </div>
     </div>
   </section>
