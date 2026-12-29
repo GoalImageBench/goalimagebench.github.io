@@ -115,11 +115,20 @@
     return b;
   });
   wall.append(...buttons);
-  // Blank photos fill the wall to two full rows, and there is always at least one.
-  for (let i = 0, n = Math.max(1, 10 - tasks.length); i < n; i++) {
-    wall.append(make("a", { className: "photo", href: "#contribute" }, print(`img/blank-${[0, 3, 1, 2][i % 4]}.webp`, "Open slot. Contribute a task.")));
+  // Blank photos fill the last row. If the tasks already fill it, a whole blank row follows, so the wall always invites more tasks.
+  const blanks = [];
+  function fill() {
+    const columns = getComputedStyle(wall).gridTemplateColumns.split(" ").length, shown = buttons.filter(b => !b.hidden).length;
+    const n = columns - (shown % columns);
+    while (blanks.length > n) blanks.pop().remove();
+    while (blanks.length < n) {
+      const blank = make("a", { className: "photo", href: "#contribute" }, print(`img/blank-${[0, 3, 1, 2][blanks.length % 4]}.webp`, "Open slot. Contribute a task."));
+      blanks.push(blank); wall.append(blank);
+    }
   }
-  const showAll = () => { buttons.forEach(b => (b.hidden = false)); more.hidden = true; };
+  fill();
+  addEventListener("resize", fill);
+  const showAll = () => { buttons.forEach(b => (b.hidden = false)); more.hidden = true; fill(); };
   more.hidden = tasks.length <= FIRST;
   more.textContent = `Show all ${tasks.length} tasks`;
   more.onclick = () => { showAll(); buttons[FIRST].focus({ preventScroll: true }); };
