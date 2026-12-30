@@ -12,7 +12,7 @@
 <meta property="og:description" content="How far and how fast can Robot Use Agents go, given goal images?">
 <link rel="icon" href="logo.svg?v=2" type="image/svg+xml">
 <link rel="preload" as="image" href="img/print-goal.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=9">
 <link rel="modulepreload" href="lib/three.module.js">
 <link rel="preload" as="fetch" href="film/film.json" crossorigin>
 <script>
@@ -123,7 +123,7 @@
         </figure>
       </div>
       <ol class="ranks" id="ranks"></ol>
-      <p class="vacant" id="vacant" hidden>There are no Level 1 results yet. <a href="#contribute">Contribute a task</a></p>
+      <p class="vacant" id="vacant" hidden>There are no results for easy tasks yet. <a href="#contribute">Contribute a task</a></p>
       <p class="basis" id="basis"><span></span> <a href="https://github.com/GoalImageBench/goal-image-bench#first-results">See the scores for each task</a>.</p>
     </div>
   </section>
@@ -182,9 +182,10 @@
   <a href="https://github.com/GoalImageBench/goalimagebench.github.io/blob/main/ASSETS.md">Asset sources and licenses</a>
 </footer>
 </div></div>
-<script src="levels.js?v=3"></script>
-<script src="tasks.js?v=3"></script>
-<script src="page.js?v=5"></script>
+<script src="levels.js?v=4"></script>
+<script src="results.js?v=1"></script>
+<script src="tasks.js?v=5"></script>
+<script src="page.js?v=6"></script>
 <script type="module" src="film.js" onerror="document.getElementById('stage').classList.add('flat'); window.releasePage?.(true)"></script>
 </body>
 </html>

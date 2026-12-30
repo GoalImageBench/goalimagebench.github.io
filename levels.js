@@ -1,6 +1,6 @@
 // Difficulty levels, in the order the page lists them. The task wall and the leaderboard share them.
-// Level 2: at the end of 2026, frontier models cannot reliably score above 0.5 on the task. Level 1: every other task.
-const LEVELS = { 2: "Level 2", 1: "Level 1", all: "All levels" };
+// Hard (2): at the end of 2026, frontier models cannot reliably score above 0.5 on the task. Easy (1): every other task.
+const LEVELS = { 2: "Hard", 1: "Easy", all: "All" };
 
 // Fills a group with one button per level and returns a function that selects a level.
 function levelButtons(group, change) {

@@ -110,7 +110,26 @@ h3 { font-size: 23px; line-height: 1.25; font-weight: 600; letter-spacing: -.012
 .facts dl { margin-top: 20px; }
 .facts dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; border-top: 1px solid var(--line); }
 dt { color: var(--muted); } .facts dd { font-weight: 600; }
-.goals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; padding-top: 18px; }
+/* Images, ranking and speedrun share one area. All three take the same space, so switching moves nothing. */
+.viewer .picker { margin-bottom: 16px; }
+.panes { display: grid; } .pane { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; } .pane > .note { margin-top: auto; padding-top: 14px; }
+.pane[hidden] { display: flex; visibility: hidden; }
+.pane .who b { font-size: 18px; } .pane .who { font-size: 16px; } .pane .effort { white-space: nowrap; margin-left: 2px; }
+.pane .ranks li { --row: 52px; grid-template-columns: 18px minmax(0, 306px) minmax(0, 1fr) 62px; padding: 11px 0; } .pane .track { height: 32px; margin-top: 10px; }
+/* The picture sets the height. A long list scrolls inside it, and a shadow at an edge shows that there is more. */
+.ranking, .speedrun { height: 0; min-height: 100%; }
+.scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; background: linear-gradient(#fff 30%, transparent) top / 100% 36px no-repeat local, linear-gradient(transparent, #fff 70%) bottom / 100% 36px no-repeat local, linear-gradient(rgb(12 15 20 / .16), transparent) top / 100% 9px no-repeat scroll, linear-gradient(transparent, rgb(12 15 20 / .16)) bottom / 100% 9px no-repeat scroll; }
+.scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; } .pane .ranks.scroll li { background: none; }
+.times { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+.times li { --line-1: 28px; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .times li:first-child { border-top: 1px solid var(--line); }
+.time { font-size: 27px; color: var(--ink); line-height: 1.1; font-weight: 600; letter-spacing: -.03em; white-space: nowrap; } .time small { font-size: .5em; letter-spacing: 0; margin-left: 2px; }
+.times li:first-child { padding: 18px 0; } .times li:first-child .time { font-size: 42px; color: var(--blue); }
+.pane .none { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; background: var(--paper); text-align: center; }
+.none .time { font-size: 42px; color: #8b919a; } .none p { margin-top: 8px; font-size: 18px; color: var(--ink); }
+.gap { position: relative; width: min(100%, 440px); margin-top: 34px; padding-bottom: 32px; font-size: 15px; color: var(--muted); }
+.gap .track { height: 14px; margin: 0; background: #fff; } .gap .track::after { inset: -5px auto -5px var(--need); width: 2px; background: var(--ink); } .gap .track i { width: var(--best); }
+.gap span { position: absolute; bottom: 0; white-space: nowrap; } .gap b { color: var(--ink); font-weight: 600; } .had { left: 0; } .need { right: 0; }
+.goals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 18px; }
 .goals button { padding: 0; border: 0; background: var(--paper); cursor: pointer; outline: 1px solid transparent; }
 .goals button:hover { outline: 2px solid var(--line); outline-offset: 2px; }
 .goals button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -238,3 +257,7 @@ main > .purpose + section { padding-top: clamp(56px, 6vw, 88px); }
 @media (max-width: 600px) { .steps li { padding-left: 48px; font-size: 18px; line-height: 30px; } .repo { width: auto; justify-content: center; } }
 @media (max-width: 370px) { .how { padding-inline: 16px; } .repo { font-size: 13px; gap: 8px; } .repo svg { width: 18px; height: 18px; } }
 @media (max-width: 600px) { .rules div { padding-left: 104px; } .rules dt { font-size: 20px; } .rules dd { font-size: 16px; } }
+@media (max-width: 860px) {
+  .pane[hidden] { display: none; } .ranking, .speedrun { height: auto; } .scroll { max-height: 440px; } .pane .who b { font-size: 17px; } .pane .effort { font-size: 15px; margin-left: 0; } .pane .ranks li { grid-template-columns: 18px minmax(0, 1fr) auto; } .pane .track { height: 20px; margin-top: 0; } .gap .track { height: 14px; }
+  .times li { column-gap: 8px; } .times .time { grid-column: 2; padding-left: 38px; } .time { font-size: 24px; } .times li:first-child .time { font-size: 34px; }
+}

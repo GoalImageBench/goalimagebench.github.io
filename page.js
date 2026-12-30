@@ -10,18 +10,7 @@ for (const button of document.querySelectorAll("[data-copy]")) button.addEventLi
   setTimeout(() => (button.textContent = "Copy"), 1600);
 });
 
-// Leaderboard. When a result is released, add it to the agent's entry under its level, as [progress, efficiency],
-// both from 0 to 1 and averaged over the runs of each task and then over the tasks of that level.
-// progress: the score at the end of the run. efficiency: the area under the progress curve from the start to the time
-// limit, divided by the time limit. The last score holds from the end of the run to the limit.
-const TASK_COUNT = { 1: 0, 2: 5 }; // tasks behind the results of each level. "All levels" weighs every task equally.
-const AGENTS = [
-  { model: "GPT-6.3-Astra", effort: "high fast", harness: "Codex", logo: "openai", results: { 2: [0.351649, 0.207488] } },
-  { model: "GPT-6.3-Astra", effort: "high", harness: "Codex", logo: "openai", results: { 2: [0.266159, 0.134806] } },
-  { model: "Opus-5.6", effort: "high", harness: "Claude Code", logo: "claude", results: { 2: [0.167144, 0.094644] } },
-  { model: "DeepSeek-V4.1-Flash", effort: "high", harness: "DeepSeek Harness", logo: "deepseek", results: { 2: [0.022559, 0.010690] } },
-  { model: "Gemini-4-Neon", effort: "high", harness: "Antigravity CLI", logo: "gemini", results: { 2: [0.004000, 0.004915] } },
-];
+// Leaderboard. The scores come from results.js.
 const METRICS = {
   overall: { name: "Overall", text: "The average of how far and how fast." },
   progress: { name: "Final progress", text: "How far: the score when the run ends." },
@@ -56,7 +45,7 @@ function rank() {
   document.getElementById("vacant").hidden = !!tasks;
   if (!tasks) return;
   const number = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][tasks] ?? tasks;
-  document.querySelector("#basis span").textContent = `Every agent runs each of the ${number} ${level === "all" ? "" : `Level ${level} `}tasks twice, and the scores are averaged.`;
+  document.querySelector("#basis span").textContent = `Every agent runs each of the ${number} ${level === "all" ? "" : `${LEVELS[level].toLowerCase()} `}tasks twice, and the scores are averaged.`;
   const from = rows.map(r => r.li.getBoundingClientRect().top);
   for (const r of rows) r.scores = scoresOf(r.a, level);
   ranks.classList.toggle("unranked", !rows.some(r => r.scores));

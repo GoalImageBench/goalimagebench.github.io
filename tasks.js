@@ -1,6 +1,6 @@
 // The task wall. tasks.json holds the text of every task. Its pictures load only when a task is opened.
-// "compare" is the index of the goal image that shares the camera of "start". It defaults to the first one.
-// "level" is 1 or 2. levels.js defines the levels.
+// "compare" is the index of the goal image that shares the camera of "start". It defaults to the first one. The page always shows it first.
+// "level" is 1 or 2. levels.js defines the levels. results.js holds the scores behind the ranking and the speedrun.
 (async () => {
   const FIRST = 15; // photos shown before "Show all"
   const wall = document.getElementById("wall"), more = document.getElementById("more");
@@ -19,9 +19,9 @@
   // The large picture. The goal that shares the camera of the initial scene gets a divider: initial on the left, goal on
   // the right. Every other goal is shown on its own.
   function display(task) {
-    const same = task.compare ?? 0;
+    const same = 0, shared = task.goals[task.compare ?? 0], views = [shared, ...task.goals.filter(g => g !== shared)];
     const label = text => make("span", { className: "label", textContent: text });
-    const after = make("div", { className: "after" }, picture(task.goals[same]), label("Goal"));
+    const after = make("div", { className: "after" }, picture(shared), label("Goal"));
     const handle = make("div", { className: "handle", tabIndex: 0, innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' });
     for (const [k, v] of Object.entries({ role: "slider", "aria-label": "Divider between the initial scene and the goal", "aria-valuemin": 0, "aria-valuemax": 100 })) handle.setAttribute(k, v);
     const compare = make("div", { className: "compare" }, picture({ ...task.start, alt: `Initial scene: ${task.title}` }), label("Initial"), after, handle);
@@ -54,9 +54,9 @@
     note.setAttribute("aria-live", "polite");
     const screen = make("div", { className: "screen" }, compare, single);
     screen.style.aspectRatio = `${task.start.width} / ${task.start.height}`;
-    const thumbs = task.goals.map((g, i) => make("button", { type: "button", onclick: () => choose(i) }, picture({ ...g, alt: `Goal image ${i + 1}: ${g.alt}` })));
+    const thumbs = views.map((g, i) => make("button", { type: "button", onclick: () => choose(i) }, picture({ ...g, alt: `Goal image ${i + 1}: ${g.alt}` })));
     function choose(i) {
-      const g = task.goals[i];
+      const g = views[i];
       thumbs.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
       compare.hidden = i !== same;
       single.hidden = i === same;
@@ -64,7 +64,47 @@
       note.textContent = i === same ? "Drag the divider to compare the initial scene with the goal." : `${g.alt}.`;
     }
     choose(same);
-    return { view: make("div", {}, screen, note), goals: make("div", { className: "goals" }, ...thumbs) };
+    return { pictures: make("div", { className: "pane" }, screen, note), goals: make("div", { className: "goals" }, ...thumbs) };
+  }
+
+  const who = a => `<div class="who"><img src="img/models/${a.logo}.svg" width="26" height="26" alt=""><b>${a.model}</b> <span class="effort">(${a.effort})</span><span class="with">+ ${a.harness}</span></div>`;
+  const clock = s => { s = Math.round(s); return `${Math.floor(s / 60)}<small>min</small> ${String(s % 60).padStart(2, "0")}<small>s</small>`; };
+  const pane = (name, html) => make("div", { className: `pane ${name}`, hidden: true, innerHTML: html });
+
+  // Agents by their overall score on this task. Equal scores share a place.
+  function ranking(task) {
+    const rows = AGENTS.map(a => ({ a, s: taskScores(a, task.slug) })).filter(r => r.s).sort((x, y) => y.s.overall - x.s.overall);
+    if (!rows.length) return pane("ranking", '<p class="none">There are no results on this task yet.</p>');
+    const place = r => rows.findIndex(q => q.s.overall === r.s.overall) + 1;
+    return pane("ranking", `<ol class="ranks scroll" tabindex="0" aria-label="Agents ranked on this task">${rows.map(r => `<li><b class="place">${place(r)}</b>${who(r.a)}<div class="track"><i style="width:${r.s.overall * 100}%"></i></div><b class="value">${r.s.overall.toFixed(2)}</b></li>`).join("")}</ol>
+      <p class="note">Overall score, the average of final progress and efficiency over two runs.</p>`);
+  }
+
+  // The fastest qualifying run of every agent. Until one qualifies, the panel shows how close the best run came.
+  function speedrun(task) {
+    const runs = AGENTS.flatMap(a => (runsOn(task.slug)[a.id] ?? []).map(([progress, , seconds]) => ({ a, progress, seconds })));
+    const times = AGENTS.map(a => runs.filter(r => r.a === a && r.progress >= QUALIFY).sort((x, y) => x.seconds - y.seconds)[0]).filter(Boolean).sort((x, y) => x.seconds - y.seconds);
+    const rule = `<p class="note">The time a run takes to reach a progress score of ${QUALIFY} and stay there.</p>`;
+    if (times.length) return pane("speedrun", `<ol class="times scroll" tabindex="0" aria-label="Speedrun times on this task">${times.map((r, i) => `<li><b class="place">${i + 1}</b>${who(r.a)}<b class="time">${clock(r.seconds)}</b></li>`).join("")}</ol>${rule}`);
+    const best = runs.reduce((x, y) => (y.progress > (x?.progress ?? -1) ? y : x), null);
+    return pane("speedrun", `<div class="none"><b class="time">N/A</b><p>No model qualifies for a speedrun on this task yet.</p>
+      ${best ? `<div class="gap" style="--best:${best.progress * 100}%;--need:${QUALIFY * 100}%"><div class="track"><i></i></div><span class="had">Best run <b>${best.progress.toFixed(2)}</b></span><span class="need">Needed <b>${QUALIFY}</b></span></div>` : ""}</div>${rule}`);
+  }
+
+  // The large area of an opened task shows one of three things. The choice carries over to the next task.
+  let tab = 0;
+  function tabs(panes) {
+    const buttons = ["Images", "Ranking", "Speedrun"].map((t, i) => make("button", { type: "button", textContent: t, onclick: () => show(i) }));
+    const tray = make("div", { className: "inner" }, ...buttons);
+    tray.setAttribute("role", "group");
+    tray.setAttribute("aria-label", "Show images, ranking or speedrun");
+    function show(i) {
+      tab = i;
+      tray.style.setProperty("--at", i);
+      buttons.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+      panes.forEach((p, j) => (p.hidden = i !== j));
+    }
+    return { show, view: make("div", {}, make("div", { className: "picker" }, tray), make("div", { className: "panes" }, ...panes)) };
   }
 
   function build(task) {
@@ -72,11 +112,13 @@
     close.setAttribute("aria-label", "Close task");
     close.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2.4"/></svg>';
     close.onclick = () => { const b = opened.button; shut(); b.focus({ preventScroll: true }); };
-    const facts = make("dl", {}, ...Object.entries({ Level: task.level, ...task.facts, "Goal images": task.goals.length }).map(([k, v]) => make("div", {}, make("dt", { textContent: k }), make("dd", { textContent: v }))));
-    const { view, goals } = display(task);
+    const facts = make("dl", {}, ...Object.entries({ Difficulty: LEVELS[task.level], ...task.facts, "Goal images": task.goals.length }).map(([k, v]) => make("div", {}, make("dt", { textContent: k }), make("dd", { textContent: v }))));
+    const { pictures, goals } = display(task), { view, show } = tabs([pictures, ranking(task), speedrun(task)]);
+    goals.addEventListener("click", e => { if (e.target.closest("button")) show(0); });
     const panel = make("article", { className: "viewer", id: `panel-${task.slug}` }, view,
       make("div", { className: "facts" }, make("h3", { textContent: task.title }), make("p", { textContent: task.summary }), facts, goals), close);
     panel.setAttribute("aria-label", task.title);
+    panel.show = show;
     return panel;
   }
 
@@ -96,6 +138,7 @@
     const before = button.getBoundingClientRect().top, panel = panelOf(task);
     if (opened) { opened.panel.remove(); opened.button.setAttribute("aria-expanded", "false"); }
     opened = { task, button, panel };
+    panel.show(tab);
     button.setAttribute("aria-expanded", "true");
     wall.classList.add("open");
     // The panel spans a full row. Dense grid flow lets the photos after it fill up the row above.
@@ -115,7 +158,7 @@
   new ResizeObserver(point).observe(wall);
 
   const buttons = tasks.map(task => {
-    const b = make("button", { className: "photo", type: "button", id: `task-${task.slug}` }, print(task.print, `${task.title}, Level ${task.level}`));
+    const b = make("button", { className: "photo", type: "button", id: `task-${task.slug}` }, print(task.print, `${task.title}, ${LEVELS[task.level].toLowerCase()}`));
     b.setAttribute("aria-expanded", "false");
     b.onclick = () => (opened?.task === task ? shut() : open(task, b));
     // Resting the pointer on a photo starts its pictures early, so the click feels immediate.
@@ -146,7 +189,7 @@
     if (opened && !first.includes(opened.button)) first.push(...inLevel.slice(FIRST));
     buttons.forEach(b => (b.hidden = !first.includes(b)));
     more.hidden = first.length === inLevel.length;
-    more.textContent = `Show all ${inLevel.length} ${level === "all" ? "" : `Level ${level} `}tasks`;
+    more.textContent = `Show all ${inLevel.length} ${level === "all" ? "" : `${LEVELS[level].toLowerCase()} `}tasks`;
     fill();
   });
   selectLevel("all");
