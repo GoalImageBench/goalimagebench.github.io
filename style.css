@@ -67,7 +67,15 @@ h3 { font-size: 23px; line-height: 1.25; font-weight: 600; letter-spacing: -.012
 .head p { color: var(--body); font-size: 19px; max-width: 36em; padding-top: 6px; }
 .note { margin-top: 14px; font-size: 15px; color: var(--muted); }
 
-.wall { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-flow: row dense; gap: clamp(16px, 2.2vw, 32px) clamp(14px, 2vw, 30px); }
+/* Levels. The tabs look like index tabs on a notebook page. */
+.levels { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; border-bottom: 3px solid var(--ink); }
+.levels h2 { padding-bottom: 14px; }
+.level-tabs { display: flex; gap: 5px; }
+.level-tabs button { font: 600 18px "Instrument Sans", sans-serif; padding: 0 24px; height: 46px; border: 0; border-radius: 7px 7px 0 0; background: rgb(28 31 36 / .08); color: var(--body); white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
+.level-tabs button:hover { background: rgb(28 31 36 / .15); }
+.level-tabs button[aria-pressed=true] { background: var(--ink); color: #fff; }
+
+.wall { margin-top: 20px; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-flow: row dense; gap: clamp(22px, 2.6vw, 38px) clamp(14px, 2vw, 30px); }
 .wall .photo { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .2s ease-out, opacity .2s; scroll-margin-top: 24px; }
 .wall .photo[hidden] { display: none; }
 .wall .photo:nth-of-type(5n + 1) { transform: rotate(-1.1deg); } .wall .photo:nth-of-type(5n + 2) { transform: rotate(.7deg); }
@@ -84,29 +92,43 @@ h3 { font-size: 23px; line-height: 1.25; font-weight: 600; letter-spacing: -.012
 .viewer::before { content: ""; position: absolute; left: var(--at, 50%); top: -13px; margin-left: -15px; border: 15px solid transparent; border-top: 0; border-bottom: 14px solid #fff; }
 @keyframes unfold { from { opacity: 0; clip-path: inset(-14px 0 60% 0); } to { opacity: 1; clip-path: inset(-14px 0 0 0); } }
 .viewer img { transition: opacity .35s; } .viewer img.arriving { opacity: 0; }
-.viewer .goals img { background: var(--paper); }
 .close { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .close:hover { background: var(--paper); } .close svg { width: 17px; }
+.facts { display: flex; flex-direction: column; align-items: stretch; }
 .facts h3 { padding-right: 34px; }
-.compare { position: relative; overflow: hidden; background: var(--slate); }
-.window { position: absolute; left: 28%; top: 17%; width: 44%; height: 47%; border: clamp(7px, .9vw, 13px) solid #efede5; border-bottom-width: clamp(20px, 3vw, 42px); overflow: hidden; cursor: grab; touch-action: none; border-radius: 3px; box-shadow: 0 1px 2px rgb(10 14 20 / .5), 0 14px 30px rgb(10 14 20 / .45); }
-.window:active { cursor: grabbing; }
-.window img { position: absolute; max-width: none; }
+.screen { position: relative; overflow: hidden; background: var(--slate); }
+.compare, .single, .after { position: absolute; inset: 0; } .compare[hidden], .single[hidden] { display: none; }
+.screen img { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.compare { cursor: ew-resize; touch-action: pan-y; }
+.after { clip-path: inset(0 0 0 var(--cut)); }
+.label { position: absolute; top: 14px; right: 14px; padding: 0 11px; background: rgb(20 23 27 / .72); color: #fff; font-size: 15px; font-weight: 600; line-height: 30px; border-radius: 4px; pointer-events: none; user-select: none; }
+.compare > .label { right: auto; left: 14px; }
+.handle { position: absolute; inset-block: 0; left: var(--cut); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 6px rgb(10 14 20 / .5); outline: none; }
+.handle svg { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; padding: 10px; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 2px 10px rgb(10 14 20 / .45); }
+.handle:focus-visible svg { outline: 3px solid var(--blue); outline-offset: 2px; }
 .facts > p:not(.note) { margin-top: 10px; color: var(--body); }
 .facts dl { margin-top: 20px; }
 .facts dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; border-top: 1px solid var(--line); }
 dt { color: var(--muted); } .facts dd { font-weight: 600; }
-.goals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.goals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; padding-top: 18px; }
+.goals button { padding: 0; border: 0; background: var(--paper); cursor: pointer; outline: 1px solid transparent; }
+.goals button:hover { outline: 2px solid var(--line); outline-offset: 2px; }
+.goals button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.goals button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
 .board { background: #fff; margin-top: var(--gap); padding-bottom: var(--gap); }
-.tabs { display: inline-flex; max-width: 100%; border: 1.5px solid var(--ink); }
-.tabs button { font: 600 17px "Instrument Sans", sans-serif; padding: 11px 22px; min-height: 46px; border: 0; background: none; color: var(--ink); cursor: pointer; }
-.tabs button + button { border-left: 1.5px solid var(--ink); }
-.tabs button:hover { background: var(--paper); }
-.tabs button[aria-pressed=true] { background: var(--ink); color: #fff; }
-.meaning { margin-top: 14px; min-height: 3.1em; color: var(--body); max-width: 24em; }
+/* Two layers, told apart by material: the level is plain text, and the score is a small card sliding in a tray. */
+.picker button { padding: 0; border: 0; background: none; font: 600 16px "Instrument Sans", sans-serif; white-space: nowrap; cursor: pointer; transition: color .25s; }
+.outer { display: flex; gap: 24px; margin-bottom: 4px; }
+.outer button { min-height: 40px; font-size: 18px; letter-spacing: -.01em; color: #8b919a; }
+.outer button:hover { color: var(--body); } .outer button[aria-pressed=true] { color: var(--ink); }
+.inner { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 384px); padding: 3px; border-radius: 6px; background: var(--paper); }
+.inner::before { content: ""; position: absolute; inset: 3px auto 3px 3px; width: calc((100% - 6px) / 3); border-radius: 4px; background: #fff; box-shadow: 0 1px 2px rgb(12 15 20 / .22), 0 4px 10px rgb(12 15 20 / .1); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform .32s cubic-bezier(.2, .7, .2, 1); }
+.inner button { position: relative; min-height: 36px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.inner button:hover { color: var(--ink); } .inner button[aria-pressed=true] { color: var(--ink); font-weight: 600; }
+.meaning { margin-top: 14px; color: var(--body); max-width: 24em; }
 /* The chart explains the scores. The selected tab lights up the part it measures. */
-.scoring { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px clamp(32px, 6vw, 96px); align-items: start; margin-bottom: 36px; }
+.scoring { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px clamp(32px, 6vw, 96px); align-items: start; margin-bottom: 18px; }
 .why { margin: 16px 0 30px; max-width: 24em; font-size: 19px; color: var(--body); }
 .curve { --on: var(--blue); --off: #a5abb4; padding-left: 22px; }
 .plot { position: relative; height: clamp(200px, 19vw, 260px); border-bottom: 1.5px solid var(--ink); border-right: 1.5px dashed var(--ink); }
@@ -125,12 +147,20 @@ dt { color: var(--muted); } .facts dd { font-weight: 600; }
 .strip i { position: absolute; inset-block: 0; background: var(--ink); }
 .strip em { position: absolute; left: calc(72% + 8px); top: 50%; transform: translateY(-50%); font-style: normal; font-size: 15px; color: var(--muted); }
 .curve figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
+/* On wide screens the chart fills the height of the left column. .meaning and the caption are one grid row, aligned by baseline. */
+@media (min-width: 861px) {
+  .scoring { grid-template-rows: auto auto; row-gap: 14px; } .curve { display: contents; }
+  .chart { grid-area: 1 / 2; align-self: stretch; display: flex; flex-direction: column; padding-left: 22px; } .plot { flex: 1; height: auto; min-height: 190px; }
+  .meaning, .curve figcaption { grid-row: 2; align-self: baseline; margin-top: 0; } .curve figcaption { grid-column: 2; padding-left: 22px; }
+}
 .think::before, .move::before { content: ""; display: inline-block; width: 11px; height: 11px; margin: 0 6px 0 16px; background: var(--line); } .move::before { background: var(--ink); }
 .basis { margin-top: 18px; color: var(--muted); }
+.vacant { padding: 64px 24px; text-align: center; background: var(--paper); color: var(--body); font-size: 19px; }
+[hidden].ranks, [hidden].vacant, [hidden].basis { display: none; }
 .ranks { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
-.ranks li { display: grid; --line-1: 28px; --row: 54px; grid-template-columns: 24px 312px minmax(0, 1fr) 118px; column-gap: 20px; align-items: start; padding: 20px 0; background: #fff; border-top: 1px solid var(--line); }
+.ranks li { display: grid; --line-1: 28px; --row: 54px; grid-template-columns: 24px 312px minmax(0, 1fr) 72px 148px; column-gap: 20px; align-items: start; padding: 14px 0; background: #fff; border-top: 1px solid var(--line); }
 .ranks li:last-child { border-bottom: 1px solid var(--line); }
-.unranked li { grid-template-columns: 312px minmax(0, 1fr) 118px; } .unranked .place { display: none; }
+.unranked li { grid-template-columns: 312px minmax(0, 1fr) 72px 148px; } .unranked .place { display: none; }
 /* Rank, logo and model name share one line. The bar and the score sit at the middle of the two-line name. */
 .place, .who b { font-size: 20px; font-weight: 600; line-height: var(--line-1); }
 .who { position: relative; padding-left: 38px; line-height: 26px; } .who b { letter-spacing: -.01em; white-space: nowrap; }
@@ -144,7 +174,8 @@ dt { color: var(--muted); } .facts dd { font-weight: 600; }
 .value { text-align: right; line-height: var(--row); font-size: 27px; font-weight: 600; letter-spacing: -.02em; }
 .value small { font-size: 15px; font-weight: 500; letter-spacing: 0; margin-left: 2px; }
 .pending .value { font-size: 18px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
-.rest { grid-column: 3; display: flex; flex-wrap: wrap; gap: 2px 26px; margin-top: 7px; font-size: 15px; color: var(--muted); }
+/* The other two scores, one per line beside the main one. */
+.rest { margin-left: 8px; font-size: 15px; line-height: calc(var(--row) / 2); color: var(--muted); } .rest span { display: flex; justify-content: space-between; }
 .rest b { color: var(--ink); font-weight: 600; } .rest small { font-size: 1em; }
 
 .stations { display: flex; gap: clamp(12px, 1.6vw, 24px); }
@@ -188,12 +219,14 @@ footer span { font-weight: 600; margin-right: auto; } footer a { color: var(--in
   .stations { flex-direction: column; gap: 32px; } .four, .wide { flex: none; }
   pre { font-size: 13px; padding: 62px 18px 20px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .track i { transition: none; } .wall .photo, .viewer img { transition: none; } .viewer { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .track i, .inner::before { transition: none; } .wall .photo, .viewer img { transition: none; } .viewer { animation: none; } }
 @media (max-width: 860px) {
-  .tabs { display: flex; } .tabs button { flex: 1; padding-inline: 6px; font-size: 16px; }
+  .level-tabs { flex: 1; } .level-tabs button { flex: 1; padding-inline: 6px; font-size: 16px; }
+  .meaning { margin-top: -22px; } /* closer than the row gap */
+  .inner { width: 100%; } .inner button { min-height: 40px; }
   .ranks li { grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 12px; } .unranked li { grid-template-columns: minmax(0, 1fr) auto; }
   .track, .rest { grid-column: 1 / -1; } .value { grid-row: 1; grid-column: -2; font-size: 23px; } .track { grid-row: 2; height: 24px; margin-top: 0; }
-  .rest { margin-top: 0; }
+  .rest { display: flex; gap: 26px; margin: 0; } .rest span { gap: 5px; }
 }
 h2 { text-wrap: balance; }
 .purpose { display: grid; place-content: center; padding-top: clamp(56px, 6vw, 88px) !important; }

@@ -2,6 +2,7 @@
   {
     "slug": "tengwang-pavilion",
     "title": "Tengwang Pavilion",
+    "level": 2,
     "summary": "Stack eight wooden sections into a pavilion.",
     "print": "img/tasks/tengwang-pavilion/print.webp",
     "facts": {
@@ -33,15 +34,12 @@
         "alt": "The finished pavilion from the station camera"
       }
     ],
-    "compare": 2,
-    "photo": [
-      0.28,
-      0.25
-    ]
+    "compare": 2
   },
   {
     "slug": "watch-assembly",
     "title": "Watch assembly",
+    "level": 2,
     "summary": "Fit the gears, bridge and crown into an oversized watch.",
     "print": "img/tasks/watch-assembly/print.webp",
     "facts": {
@@ -79,15 +77,12 @@
         "alt": "The finished watch from the station camera"
       }
     ],
-    "compare": 3,
-    "photo": [
-      0.28,
-      0.44
-    ]
+    "compare": 3
   },
   {
     "slug": "study-desk",
     "title": "Study desk",
+    "level": 2,
     "summary": "Shelve six books, open the laptop and switch on the lamp.",
     "print": "img/tasks/study-desk/print.webp",
     "facts": {
@@ -106,15 +101,12 @@
         "height": 720,
         "alt": "The tidy desk from the station camera"
       }
-    ],
-    "photo": [
-      0.28,
-      0.2
     ]
   },
   {
     "slug": "marble-run",
     "title": "Marble run",
+    "level": 2,
     "summary": "Build a wooden track that crosses over itself.",
     "print": "img/tasks/marble-run/print.webp",
     "facts": {
@@ -133,15 +125,12 @@
         "height": 720,
         "alt": "The finished track from the station camera"
       }
-    ],
-    "photo": [
-      0.3,
-      0.27
     ]
   },
   {
     "slug": "spice-caddy",
     "title": "Spice caddy",
+    "level": 2,
     "summary": "Assemble the caddy and add the three jars.",
     "print": "img/print-caddy.webp",
     "facts": {

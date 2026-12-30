@@ -12,7 +12,7 @@
 <meta property="og:description" content="How far and how fast can Robot Use Agents go, given goal images?">
 <link rel="icon" href="logo.svg?v=2" type="image/svg+xml">
 <link rel="preload" as="image" href="img/print-goal.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="modulepreload" href="lib/three.module.js">
 <link rel="preload" as="fetch" href="film/film.json" crossorigin>
 <script>
@@ -79,8 +79,9 @@
   </section>
 
   <section class="wrap" id="tasks">
-    <div class="head">
+    <div class="levels">
       <h2>Tasks <small>(click to expand)</small></h2>
+      <div class="level-tabs" id="task-levels" role="group" aria-label="Show tasks by level"></div>
     </div>
     <div class="wall" id="wall"></div>
     <button class="more" id="more" type="button" hidden></button>
@@ -93,14 +94,18 @@
         <div>
           <h2>How far, and how fast?</h2>
           <p class="why">A robot that takes an hour to get it right is still hard to live with.</p>
-          <div class="tabs" role="group" aria-label="Rank agents by">
-            <button type="button" data-metric="overall" aria-pressed="true">Overall</button>
-            <button type="button" data-metric="progress" aria-pressed="false">Final progress</button>
-            <button type="button" data-metric="efficiency" aria-pressed="false">Efficiency</button>
+          <div class="picker">
+            <div class="outer" id="rank-levels" role="group" aria-label="Show results by level"></div>
+            <div class="inner" role="group" aria-label="Rank agents by">
+              <button type="button" data-metric="overall" aria-pressed="true">Overall</button>
+              <button type="button" data-metric="progress" aria-pressed="false">Final progress</button>
+              <button type="button" data-metric="efficiency" aria-pressed="false">Efficiency</button>
+            </div>
           </div>
-          <p class="meaning" id="meaning" aria-live="polite"></p>
         </div>
+        <p class="meaning" id="meaning" aria-live="polite"></p>
         <figure class="curve" id="curve">
+          <div class="chart">
           <div class="plot" role="img" aria-label="Example run. Progress rises to 0.60, the agent submits early, and the score holds until the time limit. Final progress is 0.60. Efficiency, the share of the area under the curve, is 0.34.">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <path class="area" d="M12 100C19 100 19 80 26 80H38C45 80 45 60 52 60H60C66 60 66 40 72 40H100V100Z"/>
@@ -113,11 +118,13 @@
             <em class="one">1</em><em class="zero">0</em><em class="limit">Time limit</em>
           </div>
           <div class="strip" aria-hidden="true"><i style="left:12%;width:14%"></i><i style="left:38%;width:14%"></i><i style="left:60%;width:12%"></i><em>Submitted</em></div>
+          </div>
           <figcaption>Example run <span class="think">Thinking</span> <span class="move">Moving</span></figcaption>
         </figure>
       </div>
       <ol class="ranks" id="ranks"></ol>
-      <p class="basis">Every agent runs each of the five tasks twice, and the scores are averaged. <a href="https://github.com/GoalImageBench/goal-image-bench#first-results">See the scores for each task</a>.</p>
+      <p class="vacant" id="vacant" hidden>There are no Level 1 results yet. <a href="#contribute">Contribute a task</a></p>
+      <p class="basis" id="basis"><span></span> <a href="https://github.com/GoalImageBench/goal-image-bench#first-results">See the scores for each task</a>.</p>
     </div>
   </section>
 
@@ -175,8 +182,9 @@
   <a href="https://github.com/GoalImageBench/goalimagebench.github.io/blob/main/ASSETS.md">Asset sources and licenses</a>
 </footer>
 </div></div>
-<script src="tasks.js"></script>
-<script src="page.js"></script>
+<script src="levels.js?v=3"></script>
+<script src="tasks.js?v=3"></script>
+<script src="page.js?v=5"></script>
 <script type="module" src="film.js" onerror="document.getElementById('stage').classList.add('flat'); window.releasePage?.(true)"></script>
 </body>
 </html>

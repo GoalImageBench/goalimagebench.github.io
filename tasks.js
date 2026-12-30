@@ -1,11 +1,11 @@
 // The task wall. tasks.json holds the text of every task. Its pictures load only when a task is opened.
 // "compare" is the index of the goal image that shares the camera of "start". It defaults to the first one.
-// "photo" is where the draggable photo starts, as fractions of the scene from the left and the top.
+// "level" is 1 or 2. levels.js defines the levels.
 (async () => {
   const FIRST = 15; // photos shown before "Show all"
   const wall = document.getElementById("wall"), more = document.getElementById("more");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const tasks = await fetch("tasks.json").then(r => r.json());
+  const tasks = await fetch("tasks.json", { cache: "no-cache" }).then(r => r.json());
 
   const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const picture = ({ src, width, height, alt = "" }) => {
@@ -16,45 +16,55 @@
   };
   const print = (src, alt) => make("img", { loading: "lazy", width: 930, height: 916, alt, src });
 
-  // The goal photo is registered with the live view, so it shows the finished state of whatever lies beneath it.
-  function comparison(task) {
-    const goal = picture({ ...task.goals[task.compare ?? 0], alt: "" });
-    const photo = make("div", { className: "window", tabIndex: 0 }, goal);
-    photo.setAttribute("role", "group");
-    photo.setAttribute("aria-label", "Goal photo. Use the arrow keys to move it across the scene.");
-    const stage = make("div", { className: "compare" }, picture({ ...task.start, alt: `Starting scene: ${task.title}` }), photo);
-    stage.style.aspectRatio = `${task.start.width} / ${task.start.height}`;
-    let at = task.photo ? { x: task.photo[0], y: task.photo[1] } : null, grab = null; // at: photo position as a fraction of the scene
-    const draw = () => {
-      const w = stage.clientWidth, h = stage.clientHeight;
-      if (!w || !h) return;
-      at ??= { x: photo.offsetLeft / w, y: photo.offsetTop / h };
-      at.x = Math.min(Math.max(at.x, 0), 1 - photo.offsetWidth / w);
-      at.y = Math.min(Math.max(at.y, 0), 1 - photo.offsetHeight / h);
-      const x = at.x * w, y = at.y * h;
-      Object.assign(photo.style, { left: x + "px", top: y + "px" });
-      Object.assign(goal.style, { width: w + "px", height: h + "px", left: -x - photo.clientLeft + "px", top: -y - photo.clientTop + "px" });
+  // The large picture. The goal that shares the camera of the initial scene gets a divider: initial on the left, goal on
+  // the right. Every other goal is shown on its own.
+  function display(task) {
+    const same = task.compare ?? 0;
+    const label = text => make("span", { className: "label", textContent: text });
+    const after = make("div", { className: "after" }, picture(task.goals[same]), label("Goal"));
+    const handle = make("div", { className: "handle", tabIndex: 0, innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' });
+    for (const [k, v] of Object.entries({ role: "slider", "aria-label": "Divider between the initial scene and the goal", "aria-valuemin": 0, "aria-valuemax": 100 })) handle.setAttribute(k, v);
+    const compare = make("div", { className: "compare" }, picture({ ...task.start, alt: `Initial scene: ${task.title}` }), label("Initial"), after, handle);
+    let at, held = false; // at: divider position, in percent from the left
+    const move = to => {
+      at = Math.min(Math.max(to, 0), 100);
+      compare.style.setProperty("--cut", at + "%");
+      handle.setAttribute("aria-valuenow", Math.round(at));
     };
-    photo.addEventListener("pointerdown", e => {
-      grab = { x: e.clientX - photo.offsetLeft, y: e.clientY - photo.offsetTop };
-      photo.setPointerCapture(e.pointerId);
+    const follow = e => { const r = compare.getBoundingClientRect(); move((e.clientX - r.left) / r.width * 100); };
+    compare.addEventListener("pointerdown", e => {
+      if (e.button) return;
+      held = true;
+      compare.setPointerCapture(e.pointerId);
+      // A touch may be the start of a scroll, so it moves the divider only once it goes sideways.
+      if (e.pointerType === "mouse") follow(e);
     });
-    photo.addEventListener("pointermove", e => {
-      if (!grab) return;
-      at = { x: (e.clientX - grab.x) / stage.clientWidth, y: (e.clientY - grab.y) / stage.clientHeight };
-      draw();
-    });
-    for (const end of ["pointerup", "pointercancel"]) photo.addEventListener(end, () => (grab = null));
-    photo.addEventListener("keydown", e => {
-      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-      if (!step) return;
+    compare.addEventListener("pointermove", e => { if (held) follow(e); });
+    compare.addEventListener("pointerup", e => { if (held) follow(e); held = false; });
+    compare.addEventListener("pointercancel", () => (held = false));
+    handle.addEventListener("keydown", e => {
+      const to = { ArrowLeft: at - 4, ArrowDown: at - 4, ArrowRight: at + 4, ArrowUp: at + 4, Home: 0, End: 100 }[e.key];
+      if (to === undefined) return;
       e.preventDefault();
-      at.x += step[0] * 0.03;
-      at.y += step[1] * 0.03;
-      draw();
+      move(to);
     });
-    new ResizeObserver(draw).observe(stage);
-    return make("div", {}, stage, make("p", { className: "note", textContent: "Drag the photo to compare." }));
+    move(50);
+
+    const single = make("div", { className: "single", hidden: true }), note = make("p", { className: "note" });
+    note.setAttribute("aria-live", "polite");
+    const screen = make("div", { className: "screen" }, compare, single);
+    screen.style.aspectRatio = `${task.start.width} / ${task.start.height}`;
+    const thumbs = task.goals.map((g, i) => make("button", { type: "button", onclick: () => choose(i) }, picture({ ...g, alt: `Goal image ${i + 1}: ${g.alt}` })));
+    function choose(i) {
+      const g = task.goals[i];
+      thumbs.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+      compare.hidden = i !== same;
+      single.hidden = i === same;
+      if (i !== same) single.replaceChildren(picture(g), label("Goal"));
+      note.textContent = i === same ? "Drag the divider to compare the initial scene with the goal." : `${g.alt}.`;
+    }
+    choose(same);
+    return { view: make("div", {}, screen, note), goals: make("div", { className: "goals" }, ...thumbs) };
   }
 
   function build(task) {
@@ -62,9 +72,9 @@
     close.setAttribute("aria-label", "Close task");
     close.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2.4"/></svg>';
     close.onclick = () => { const b = opened.button; shut(); b.focus({ preventScroll: true }); };
-    const facts = make("dl", {}, ...Object.entries({ ...task.facts, "Goal images": task.goals.length }).map(([k, v]) => make("div", {}, make("dt", { textContent: k }), make("dd", { textContent: v }))));
-    const goals = make("div", { className: "goals" }, ...task.goals.map((g, i) => picture({ ...g, alt: `Goal image ${i + 1}: ${g.alt}` })));
-    const panel = make("article", { className: "viewer", id: `panel-${task.slug}` }, comparison(task),
+    const facts = make("dl", {}, ...Object.entries({ Level: task.level, ...task.facts, "Goal images": task.goals.length }).map(([k, v]) => make("div", {}, make("dt", { textContent: k }), make("dd", { textContent: v }))));
+    const { view, goals } = display(task);
+    const panel = make("article", { className: "viewer", id: `panel-${task.slug}` }, view,
       make("div", { className: "facts" }, make("h3", { textContent: task.title }), make("p", { textContent: task.summary }), facts, goals), close);
     panel.setAttribute("aria-label", task.title);
     return panel;
@@ -95,7 +105,7 @@
     // Closing a panel further up must not move the photo that was just clicked.
     scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
     const box = panel.getBoundingClientRect(), top = button.getBoundingClientRect().top;
-    if (box.bottom > innerHeight || top < 0) scrollBy({ top: Math.min(Math.max(box.bottom - innerHeight + 24, 0), top - 24) || top - 24, behavior: calm ? "instant" : "smooth" });
+    if (box.bottom > innerHeight || top < 24) scrollBy({ top: Math.min(Math.max(box.bottom - innerHeight + 24, 0), top - 24) || top - 24, behavior: calm ? "instant" : "smooth" });
   }
   function point() {
     if (!opened) return;
@@ -104,8 +114,8 @@
   }
   new ResizeObserver(point).observe(wall);
 
-  const buttons = tasks.map((task, i) => {
-    const b = make("button", { className: "photo", type: "button", id: `task-${task.slug}`, hidden: i >= FIRST }, print(task.print, task.title));
+  const buttons = tasks.map(task => {
+    const b = make("button", { className: "photo", type: "button", id: `task-${task.slug}` }, print(task.print, `${task.title}, Level ${task.level}`));
     b.setAttribute("aria-expanded", "false");
     b.onclick = () => (opened?.task === task ? shut() : open(task, b));
     // Resting the pointer on a photo starts its pictures early, so the click feels immediate.
@@ -126,19 +136,29 @@
       blanks.push(blank); wall.append(blank);
     }
   }
-  fill();
   addEventListener("resize", fill);
-  const showAll = () => { buttons.forEach(b => (b.hidden = false)); more.hidden = true; fill(); };
-  more.hidden = tasks.length <= FIRST;
-  more.textContent = `Show all ${tasks.length} tasks`;
-  more.onclick = () => { showAll(); buttons[FIRST].focus({ preventScroll: true }); };
+  let inLevel = []; // the photos of the selected level
+  const showAll = () => { inLevel.forEach(b => (b.hidden = false)); more.hidden = true; fill(); };
+  const selectLevel = levelButtons(document.getElementById("task-levels"), level => {
+    if (opened && level !== "all" && `${opened.task.level}` !== level) shut();
+    inLevel = buttons.filter((b, i) => level === "all" || `${tasks[i].level}` === level);
+    const first = inLevel.slice(0, FIRST);
+    if (opened && !first.includes(opened.button)) first.push(...inLevel.slice(FIRST));
+    buttons.forEach(b => (b.hidden = !first.includes(b)));
+    more.hidden = first.length === inLevel.length;
+    more.textContent = `Show all ${inLevel.length} ${level === "all" ? "" : `Level ${level} `}tasks`;
+    fill();
+  });
+  selectLevel("all");
+  more.onclick = () => { showAll(); inLevel[FIRST].focus({ preventScroll: true }); };
   addEventListener("keydown", e => { if (e.key === "Escape" && opened) { const b = opened.button; shut(); b.focus({ preventScroll: true }); } });
 
   // A link such as #task-spice-caddy opens that task.
   const follow = () => {
     const i = tasks.findIndex(t => location.hash === `#task-${t.slug}`);
     if (i < 0 || opened?.task === tasks[i]) return;
-    if (i >= FIRST) showAll();
+    if (!inLevel.includes(buttons[i])) selectLevel("all");
+    if (buttons[i].hidden) showAll();
     if (window.showPart) showPart(buttons[i]); else buttons[i].scrollIntoView({ behavior: "instant" });
     open(tasks[i], buttons[i]);
   };
