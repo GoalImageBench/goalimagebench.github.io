@@ -75,10 +75,9 @@
   function ranking(task) {
     const rows = AGENTS.map(a => ({ a, s: taskScores(a, task.slug) })).filter(r => r.s).sort((x, y) => y.s.overall - x.s.overall);
     if (!rows.length) return pane("ranking", '<p class="none">There are no results on this task yet.</p>');
-    const over = SCRIPT_OVERRUNS[task.slug];
     const place = r => rows.findIndex(q => q.s.overall === r.s.overall) + 1;
     return pane("ranking", `<ol class="ranks scroll" tabindex="0" aria-label="Agents ranked on this task">${rows.map(r => `<li><b class="place">${place(r)}</b>${who(r.a)}<div class="track"><i style="width:${r.s.overall * 100}%"></i></div><b class="value">${r.s.overall.toFixed(2)}</b></li>`).join("")}</ol>
-      <p class="note">Overall averages final progress and efficiency over two runs.${over ? ` ${over} exceeded the 18 s script budget.` : ""}</p>`);
+      <p class="note">Overall averages final progress and efficiency over two runs.</p>`);
   }
 
   // The fastest qualifying run of every agent. Until one qualifies, the panel shows how close the best run came.

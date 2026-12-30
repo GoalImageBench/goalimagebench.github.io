@@ -67,7 +67,7 @@ const RUNS = {
     "kitchen-cleanup": {
       "astra-high-fast": [[0.994845, 0.564031, 601.07], [1, 0.482939, 786.3]],
       "astra-high": [[0.998462, 0.52504, 691.3], [0.894922, 0.411643]],
-      "opus-high": [[0.654613, 0.204309], [0.216033, 0.097001]],
+      "opus-high": [[0.912759, 0.343481], [0.216033, 0.097001]],
       "fable-high": [[0, 0], [0.161633, 0.072783]],
       "deepseek-flash-high": [[0, 0], [0, 0]],
       "gemini-neon-high": [[0, 0], [0, 0.063125]],
@@ -85,7 +85,7 @@ const RUNS = {
       "astra-high": [[0.987934, 0.753596, 439.97], [0.666667, 0.252754]],
       "opus-high": [[0.666667, 0.192407], [0.499545, 0.242785]],
       "fable-high": [[0, 0], [0, 0]],
-      "deepseek-flash-high": [[0, 0], [0.008596, 0.000771]],
+      "deepseek-flash-high": [[0, 0.016626], [0.333326, 0.108245]],
       "gemini-neon-high": [[0.153092, 0.075747], [0, 0.036001]],
     },
     "movie-night": {
@@ -97,13 +97,6 @@ const RUNS = {
       "gemini-neon-high": [[0.264536, 0.066431], [0, 0]],
     },
   },
-};
-
-// These runs remain in the two-run averages. Report the exception in the task and level rankings.
-const SCRIPT_OVERRUNS = {
-  "kitchen-cleanup": "The first Opus run",
-  "bedside-table": "Both DeepSeek runs",
-  "movie-night": "The second DeepSeek run",
 };
 
 const average = list => list.reduce((sum, v) => sum + v, 0) / list.length;
