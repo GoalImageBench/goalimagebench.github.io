@@ -55,7 +55,55 @@ const RUNS = {
       "gemini-neon-high": [[0, 0], [0, 0]],
     },
   },
-  1: {},
+  1: {
+    "toy-repair": {
+      "astra-high-fast": [[0.895702, 0.574308], [0.897179, 0.552992]],
+      "astra-high": [[0.9, 0.569708], [0.799115, 0.484768]],
+      "opus-high": [[0.886777, 0.453223], [0.770276, 0.371256]],
+      "fable-high": [[0.385206, 0.287432], [0.392357, 0.220144]],
+      "deepseek-flash-high": [[0.185632, 0.045282], [0.195006, 0.04022]],
+      "gemini-neon-high": [[0.018292, 0.015302], [0, 0]],
+    },
+    "kitchen-cleanup": {
+      "astra-high-fast": [[0.994845, 0.564031, 601.07], [1, 0.482939, 786.3]],
+      "astra-high": [[0.998462, 0.52504, 691.3], [0.894922, 0.411643]],
+      "opus-high": [[0.654613, 0.204309], [0.216033, 0.097001]],
+      "fable-high": [[0, 0], [0.161633, 0.072783]],
+      "deepseek-flash-high": [[0, 0], [0, 0]],
+      "gemini-neon-high": [[0, 0], [0, 0.063125]],
+    },
+    "meal-prep": {
+      "astra-high-fast": [[0.995638, 0.754983, 733.6], [0.988143, 0.614108, 854.33]],
+      "astra-high": [[0.764984, 0.490624], [0.991685, 0.745272, 661.83]],
+      "opus-high": [[0.685196, 0.269329], [0.994332, 0.523481, 828.0]],
+      "fable-high": [[0.148892, 0.099129], [0.472546, 0.156484]],
+      "deepseek-flash-high": [[0.102459, 0.047839], [0.075443, 0.028347]],
+      "gemini-neon-high": [[0, 0.002046], [0, 0]],
+    },
+    "bedside-table": {
+      "astra-high-fast": [[1, 0.773717, 441.43], [1, 0.737515, 480.9]],
+      "astra-high": [[0.987934, 0.753596, 439.97], [0.666667, 0.252754]],
+      "opus-high": [[0.666667, 0.192407], [0.499545, 0.242785]],
+      "fable-high": [[0, 0], [0, 0]],
+      "deepseek-flash-high": [[0, 0], [0.008596, 0.000771]],
+      "gemini-neon-high": [[0.153092, 0.075747], [0, 0.036001]],
+    },
+    "movie-night": {
+      "astra-high-fast": [[0.998997, 0.58799, 811.93], [0.983753, 0.538562, 885.03]],
+      "astra-high": [[0.986285, 0.51588, 757.5], [0.972059, 0.626927, 727.07]],
+      "opus-high": [[0.619769, 0.339475], [0.49842, 0.260778]],
+      "fable-high": [[0.394471, 0.089634], [0.197148, 0.096417]],
+      "deepseek-flash-high": [[0.196173, 0.108559], [0.296849, 0.08879]],
+      "gemini-neon-high": [[0.264536, 0.066431], [0, 0]],
+    },
+  },
+};
+
+// These runs remain in the two-run averages. Report the exception in the task and level rankings.
+const SCRIPT_OVERRUNS = {
+  "kitchen-cleanup": "The first Opus run",
+  "bedside-table": "Both DeepSeek runs",
+  "movie-night": "The second DeepSeek run",
 };
 
 const average = list => list.reduce((sum, v) => sum + v, 0) / list.length;

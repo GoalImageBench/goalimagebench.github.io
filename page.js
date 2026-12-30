@@ -44,8 +44,9 @@ function rank() {
   ranks.hidden = document.getElementById("basis").hidden = !tasks;
   document.getElementById("vacant").hidden = !!tasks;
   if (!tasks) return;
-  const number = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][tasks] ?? tasks;
-  document.querySelector("#basis span").textContent = `Every agent runs each of the ${number} ${level === "all" ? "" : `${LEVELS[level].toLowerCase()} `}tasks twice, and the scores are averaged.`;
+  const number = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][tasks] ?? tasks;
+  const note = levelsIn(level).includes("1") ? " Easy results include four runs over the 18 s script budget." : "";
+  document.querySelector("#basis span").textContent = `Scores average two runs per agent on each of the ${number} ${level === "all" ? "" : `${LEVELS[level].toLowerCase()} `}tasks.${note}`;
   const from = rows.map(r => r.li.getBoundingClientRect().top);
   for (const r of rows) r.scores = scoresOf(r.a, level);
   ranks.classList.toggle("unranked", !rows.some(r => r.scores));

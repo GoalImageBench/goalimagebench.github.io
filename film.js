@@ -426,7 +426,10 @@ document.addEventListener("click", e => {
   if (!calm) document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
 });
 addEventListener("keydown", e => { if (e.key === "Home" || e.key === "End") leap(); });
-document.addEventListener("focusin", e => { if (page.contains(e.target) && scrollY < (FREE - 0.002) * innerHeightNow) showPart(e.target); });
+// Only keyboard navigation should scroll a control into view. Moving it on pointer down loses the click.
+document.addEventListener("focusin", e => {
+  if (page.contains(e.target) && e.target.matches(":focus-visible") && scrollY < (FREE - 0.002) * innerHeightNow) showPart(e.target);
+});
 addEventListener("popstate", leap);
 addEventListener("hashchange", () => { const to = $(location.hash.slice(1)); if (page.contains(to)) showPart(to); else leap(); });
 await renderer.compileAsync(scene, camera);

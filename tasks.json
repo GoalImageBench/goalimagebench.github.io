@@ -157,5 +157,130 @@
         "alt": "A close view of the assembled caddy"
       }
     ]
+  },
+  {
+    "slug": "toy-repair",
+    "title": "Toy repair",
+    "level": 1,
+    "summary": "Set the blue car on its wheels and line up the tools behind it.",
+    "print": "img/tasks/toy-repair/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/toy-repair/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/toy-repair/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "The blue car between the notebook and a row of tools"
+      }
+    ]
+  },
+  {
+    "slug": "kitchen-cleanup",
+    "title": "Kitchen cleanup",
+    "level": 1,
+    "summary": "Stand the bottles upright and place the bowl and knife on the board.",
+    "print": "img/tasks/kitchen-cleanup/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/kitchen-cleanup/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/kitchen-cleanup/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "A brush and two bottles lined up in front of the cutting board"
+      }
+    ]
+  },
+  {
+    "slug": "meal-prep",
+    "title": "Meal prep",
+    "level": 1,
+    "summary": "Turn the scale face up and lay out the steak, knife and dishes.",
+    "print": "img/tasks/meal-prep/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/meal-prep/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/meal-prep/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "A steak and knife on a board between the bowl and plate"
+      }
+    ]
+  },
+  {
+    "slug": "bedside-table",
+    "title": "Bedside table",
+    "level": 1,
+    "summary": "Park the two toy cars side by side and angle the mirror by the lamp.",
+    "print": "img/tasks/bedside-table/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/bedside-table/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/bedside-table/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "Blue and red cars beside the mirror and lamp"
+      }
+    ]
+  },
+  {
+    "slug": "movie-night",
+    "title": "Movie night",
+    "level": 1,
+    "summary": "Line up the snacks and drinks, then turn both remotes face up.",
+    "print": "img/tasks/movie-night/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/movie-night/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/movie-night/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "Drinks, a phone and two remotes in front of the snacks"
+      }
+    ]
   }
 ]
