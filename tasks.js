@@ -5,7 +5,7 @@
   const FIRST = 15; // photos shown before "Show all"
   const wall = document.getElementById("wall"), more = document.getElementById("more");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const tasks = await fetch("tasks.json?v=2", { cache: "no-cache" }).then(r => r.json());
+  const tasks = await fetch("tasks.json?v=3", { cache: "no-cache" }).then(r => r.json());
 
   const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const picture = ({ src, width, height, alt = "" }) => {

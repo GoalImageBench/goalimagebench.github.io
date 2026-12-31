@@ -282,5 +282,130 @@
         "alt": "Drinks, a phone and two remotes in front of the snacks"
       }
     ]
+  },
+  {
+    "slug": "tea-service",
+    "title": "Tea service",
+    "level": 1,
+    "summary": "Turn the spout to the left and set out three cups around the teapot.",
+    "print": "img/tasks/tea-service/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/tea-service/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/tea-service/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "A blue and white teapot between three cups, with a notebook and yellow pen in front"
+      }
+    ]
+  },
+  {
+    "slug": "coffee-table",
+    "title": "Coffee table",
+    "level": 1,
+    "summary": "Line up the bottles and place the remote and phone beside the blue cup.",
+    "print": "img/tasks/coffee-table/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/coffee-table/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/coffee-table/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "Three bottles in front of a kettle, with a blue cup, remote and phone to the right"
+      }
+    ]
+  },
+  {
+    "slug": "homework-desk",
+    "title": "Homework desk",
+    "level": 1,
+    "summary": "Face the clock forward and set the notebook between the calculator and pen.",
+    "print": "img/tasks/homework-desk/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/homework-desk/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/homework-desk/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "A clock behind a notebook, with the calculator on the left and pen on the right"
+      }
+    ]
+  },
+  {
+    "slug": "craft-desk",
+    "title": "Craft desk",
+    "level": 1,
+    "summary": "Set the drink on its coaster and lay the scissors and tape behind the notebook.",
+    "print": "img/tasks/craft-desk/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/craft-desk/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/craft-desk/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "Red scissors and a roll of tape above a notebook and brush pen, with a drink on the right"
+      }
+    ]
+  },
+  {
+    "slug": "breakfast-bar",
+    "title": "Breakfast bar",
+    "level": 1,
+    "summary": "Put the toast on its plate and turn the milk and cereal cartons to face forward.",
+    "print": "img/tasks/breakfast-bar/print.webp",
+    "facts": {
+      "Station": "Franka Panda",
+      "Time limit": "15 minutes",
+      "Status": "In review"
+    },
+    "start": {
+      "src": "img/tasks/breakfast-bar/initial.webp",
+      "width": 960,
+      "height": 720
+    },
+    "goals": [
+      {
+        "src": "img/tasks/breakfast-bar/goal.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "Toast, a phone and a bowl in the front row, with a mug, cereal and milk behind them"
+      }
+    ]
   }
 ]
